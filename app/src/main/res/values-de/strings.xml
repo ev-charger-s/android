@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EV-Ladesäulen</string>
+    <string name="nav_map">Karte</string>
+    <string name="nav_packs">Offline-Pakete</string>
+    <string name="nav_profile">Fahrzeug</string>
+    <string name="search_placeholder">Stadt, Straße oder Betreiber suchen</string>
+    <string name="empty_packs_banner">Laden Sie ein Länderpaket für Offline-Suche &amp; Android Auto.</string>
+    <string name="action_my_location">Mein Standort</string>
+    <string name="action_navigate">Navigieren</string>
+    <string name="action_favorite">Merken</string>
+    <string name="action_unfavorite">Gemerkt</string>
+    <string name="action_search">Suchen</string>
+    <string name="action_refresh">Aktualisieren</string>
+    <string name="action_retry">Erneut</string>
+    <string name="action_download">Laden</string>
+    <string name="action_update">Update</string>
+    <string name="action_delete">Löschen</string>
+    <string name="packs_title">Europäische Länderpakete</string>
+    <string name="packs_loading">Katalog wird geladen…</string>
+    <string name="badge_recommended">In der Nähe</string>
+    <string name="badge_live">Live</string>
+    <string name="badge_official">Offiziell NAP</string>
+    <string name="profile_title">Fahrzeugprofil</string>
+    <string name="label_connectors">Stecker</string>
+    <string name="label_min_power">Mindestleistung</string>
+    <string name="label_dc_only">Nur DC-Schnelllader</string>
+    <string name="label_live_status">Live-Status</string>
+    <string name="status_available">Frei</string>
+    <string name="status_occupied">Belegt</string>
+    <string name="status_out_of_order">Außer Betrieb</string>
+    <string name="status_unknown">Unbekannt</string>
+    <string name="car_preset_profile">Profil</string>
+    <string name="car_preset_favorites">Favoriten</string>
+    <string name="car_preset_all">Alle</string>
+    <string name="car_live_free">%1$d/%2$d frei</string>
+    <string name="car_no_packs_message">Laden Sie mindestens ein Länderpaket auf dem Telefon herunter.</string>
+    <string name="car_no_chargers_found">Keine passenden Ladesäulen in der Nähe gefunden.</string>
+    <string name="car_search_hint">Stadt, Straße oder Betreiber</string>
+    <string name="car_permission_message">Standortberechtigung wird für Ladesäulen in der Nähe benötigt.</string>
+    <string name="car_grant_permission">Erlauben</string>
+    <string name="android_auto_title">Android Auto</string>
+    <string name="android_auto_desc">Ihr Fahrzeugprofil filtert automatisch die 6 nächsten Stationen in Android Auto mit 1-Tipp-Navigation.</string>
+    <string name="attribution_title">Datenquellen &amp; Hinweise</string>
+    <string name="attribution_body">EIPA (PL), BNetzA (DE), IRVE (FR), NDW (NL), BEEV (BE), OpenChargeMap (CC BY 4.0) &amp; OpenFreeMap / OpenStreetMap.</string>
+</resources>

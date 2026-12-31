@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ładowarki EV</string>
+    <string name="nav_map">Mapa</string>
+    <string name="nav_packs">Paczki offline</string>
+    <string name="nav_profile">Auto</string>
+    <string name="search_placeholder">Szukaj miasta, ulicy lub operatora</string>
+    <string name="empty_packs_banner">Pobierz paczkę kraju do wyszukiwania offline i Android Auto.</string>
+    <string name="action_my_location">Moja lokalizacja</string>
+    <string name="action_navigate">Nawiguj</string>
+    <string name="action_favorite">Zapisz</string>
+    <string name="action_unfavorite">Zapisane</string>
+    <string name="action_search">Szukaj</string>
+    <string name="action_refresh">Odśwież</string>
+    <string name="action_retry">Ponów</string>
+    <string name="action_download">Pobierz</string>
+    <string name="action_update">Aktualizuj</string>
+    <string name="action_delete">Usuń</string>
+    <string name="packs_title">Paczki krajów Europy</string>
+    <string name="packs_loading">Ładowanie katalogu…</string>
+    <string name="badge_recommended">Blisko Ciebie</string>
+    <string name="badge_live">Na żywo</string>
+    <string name="badge_official">Rejestr NAP</string>
+    <string name="profile_title">Profil pojazdu</string>
+    <string name="label_connectors">Złącza</string>
+    <string name="label_min_power">Minimalna moc</string>
+    <string name="label_dc_only">Tylko szybkie DC</string>
+    <string name="label_live_status">Status na żywo</string>
+    <string name="status_available">Wolna</string>
+    <string name="status_occupied">Zajęta</string>
+    <string name="status_out_of_order">Awaria</string>
+    <string name="status_unknown">Nieznany</string>
+    <string name="car_preset_profile">Profil</string>
+    <string name="car_preset_favorites">Ulubione</string>
+    <string name="car_preset_all">Wszystkie</string>
+    <string name="car_live_free">%1$d/%2$d wolne</string>
+    <string name="car_no_packs_message">Pobierz co najmniej jedną paczkę kraju na telefonie, aby szukać ładowarek offline.</string>
+    <string name="car_no_chargers_found">Brak ładowarek spełniających wybrany filtr w pobliżu.</string>
+    <string name="car_search_hint">Miasto, ulica lub operator</string>
+    <string name="car_permission_message">Wymagane jest uprawnienie lokalizacji, aby znaleźć najbliższe ładowarki EV.</string>
+    <string name="car_grant_permission">Zezwól</string>
+    <string name="android_auto_title">Android Auto</string>
+    <string name="android_auto_desc">Profil auta automatycznie filtruje 6 najbliższych ładowarek w Android Auto z nawigacją jednym kliknięciem do Google Maps lub Waze.</string>
+    <string name="attribution_title">Źródła danych i licencje</string>
+    <string name="attribution_body">EIPA (PL), BNetzA (DE), IRVE (FR), NDW (NL), BEEV (BE), OpenChargeMap (CC BY 4.0) oraz OpenFreeMap / OpenStreetMap.</string>
+</resources>

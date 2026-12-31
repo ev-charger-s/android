@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EV Chargers</string>
+    <string name="nav_map">Map</string>
+    <string name="nav_packs">Offline Maps</string>
+    <string name="nav_profile">Vehicle</string>
+    <string name="search_placeholder">Search city, street or operator</string>
+    <string name="empty_packs_banner">Download a country pack for offline search &amp; Android Auto.</string>
+    <string name="action_my_location">My location</string>
+    <string name="action_navigate">Navigate</string>
+    <string name="action_favorite">Save</string>
+    <string name="action_unfavorite">Saved</string>
+    <string name="action_search">Search</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_download">Download</string>
+    <string name="action_update">Update</string>
+    <string name="action_delete">Delete</string>
+    <string name="packs_title">European Country Packs</string>
+    <string name="packs_loading">Loading catalog…</string>
+    <string name="badge_recommended">Near you</string>
+    <string name="badge_live">Live</string>
+    <string name="badge_official">Official NAP</string>
+    <string name="profile_title">Vehicle Profile</string>
+    <string name="label_connectors">Connectors</string>
+    <string name="label_min_power">Minimum power</string>
+    <string name="label_dc_only">DC fast chargers only</string>
+    <string name="label_live_status">Live status</string>
+    <string name="status_available">Available</string>
+    <string name="status_occupied">Occupied</string>
+    <string name="status_out_of_order">Out of order</string>
+    <string name="status_unknown">Unknown</string>
+    <string name="car_preset_profile">Profile</string>
+    <string name="car_preset_favorites">Favorites</string>
+    <string name="car_preset_all">All</string>
+    <string name="car_live_free">%1$d/%2$d free</string>
+    <string name="car_no_packs_message">Download at least one country pack on your phone to browse chargers offline.</string>
+    <string name="car_no_chargers_found">No chargers match the current filter nearby.</string>
+    <string name="car_search_hint">City, street or operator</string>
+    <string name="car_permission_message">Location permission is required to find nearby EV chargers.</string>
+    <string name="car_grant_permission">Allow</string>
+    <string name="android_auto_title">Android Auto</string>
+    <string name="android_auto_desc">Your vehicle profile automatically filters the 6 nearest chargers in Android Auto with one-tap navigation to Google Maps or Waze.</string>
+    <string name="attribution_title">Data Sources &amp; Attribution</string>
+    <string name="attribution_body">EIPA (PL), BNetzA (DE), IRVE (FR), NDW (NL), BEEV (BE), OpenChargeMap (CC BY 4.0) &amp; OpenFreeMap / OpenStreetMap.</string>
+</resources>

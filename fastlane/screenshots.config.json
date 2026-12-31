@@ -1,0 +1,58 @@
+{
+  "appName": "EV Chargers",
+  "packageName": "com.mobulum.evchargers",
+  "theme": "dawarich",
+  "fallbackLocale": "en-US",
+  "locales": ["en-US", "pl-PL", "de-DE", "es-ES", "fr-FR", "ja-JP", "zh-CN", "hi-IN", "ar"],
+  "deviceTypes": ["phoneScreenshots"],
+  "slides": [
+    {
+      "output": "01_map.png",
+      "sourcePattern": "01_map",
+      "accent": "#10B981",
+      "copy": {
+        "en-US": { "pill": "Offline-First · Europe", "top": "Find EV chargers", "accent": "anywhere, offline", "subtitle": "Fast MapLibre map with R-Tree search" },
+        "pl-PL": { "pill": "Offline-First · Europa", "top": "Znajdź ładowarkę", "accent": "także bez zasięgu", "subtitle": "Szybka mapa MapLibre z indeksem R-Tree" },
+        "de-DE": { "pill": "Offline-First · Europa", "top": "Ladesäulen finden", "accent": "überall & offline", "subtitle": "Schnelle MapLibre-Karte mit R-Tree" },
+        "es-ES": { "pill": "Sin conexión · Europa", "top": "Encuentra cargadores", "accent": "incluso sin señal", "subtitle": "Mapa MapLibre rápido con índice R-Tree" },
+        "fr-FR": { "pill": "Hors ligne · Europe", "top": "Trouvez des bornes", "accent": "partout, hors ligne", "subtitle": "Carte MapLibre rapide avec R-Tree" },
+        "ja-JP": { "pill": "オフライン対応 · 欧州", "top": "EV充電器を", "accent": "圏外でも素早く検索", "subtitle": "R-Tree検索対応のMapLibre地図" },
+        "zh-CN": { "pill": "离线优先 · 欧洲", "top": "随时查找充电桩", "accent": "无信号也能用", "subtitle": "基于 R-Tree 的高速 MapLibre 地图" },
+        "hi-IN": { "pill": "ऑफ़लाइन-फ़र्स्ट · यूरोप", "top": "EV चार्जर खोजें", "accent": "बिना नेटवर्क के भी", "subtitle": "R-Tree के साथ तेज़ MapLibre नक्शा" },
+        "ar": { "pill": "دون إنترنت · أوروبا", "top": "ابحث عن شواحن EV", "accent": "حتى بدون تغطية", "subtitle": "خريطة MapLibre سريعة بفهرس R-Tree" }
+      }
+    },
+    {
+      "output": "02_android_auto.png",
+      "sourcePattern": "02_android_auto",
+      "accent": "#06B6D4",
+      "copy": {
+        "en-US": { "pill": "Android Auto POI", "top": "Built for the road", "accent": "on Android Auto", "subtitle": "6 nearest matches with one-tap navigation" },
+        "pl-PL": { "pill": "Android Auto POI", "top": "Gotowa do trasy", "accent": "w Android Auto", "subtitle": "6 najbliższych stacji i nawigacja 1 tapem" },
+        "de-DE": { "pill": "Android Auto POI", "top": "Für unterwegs gemacht", "accent": "in Android Auto", "subtitle": "6 nächste Stationen & 1-Tipp-Navigation" },
+        "es-ES": { "pill": "Android Auto POI", "top": "Hecha para la ruta", "accent": "en Android Auto", "subtitle": "6 estaciones cercanas y navegación rápida" },
+        "fr-FR": { "pill": "Android Auto POI", "top": "Pensée pour la route", "accent": "sur Android Auto", "subtitle": "6 bornes proches, navigation en un geste" },
+        "ja-JP": { "pill": "Android Auto POI", "top": "ドライブに最適", "accent": "Android Auto対応", "subtitle": "最寄り6件をワンタップでナビ開始" },
+        "zh-CN": { "pill": "Android Auto POI", "top": "专为驾驶打造", "accent": "原生 Android Auto", "subtitle": "自动显示最近 6 站，一键导航" },
+        "hi-IN": { "pill": "Android Auto POI", "top": "सफ़र के लिए तैयार", "accent": "Android Auto पर", "subtitle": "6 सबसे नज़दीकी स्टेशन और 1-टैप नेविगेशन" },
+        "ar": { "pill": "Android Auto POI", "top": "مصممة للطريق", "accent": "على Android Auto", "subtitle": "أقرب 6 شواحن مع ملاحة بلمسة واحدة" }
+      }
+    },
+    {
+      "output": "03_packs.png",
+      "sourcePattern": "03_packs",
+      "accent": "#10B981",
+      "copy": {
+        "en-US": { "pill": "220k+ Stations", "top": "Official NAP data", "accent": "plus OpenChargeMap", "subtitle": "Download only the countries you drive in" },
+        "pl-PL": { "pill": "220 tys.+ stacji", "top": "Oficjalne rejestry NAP", "accent": "i OpenChargeMap", "subtitle": "Pobierasz tylko kraje, po których jeździsz" },
+        "de-DE": { "pill": "220.000+ Stationen", "top": "Offizielle NAP-Daten", "accent": "plus OpenChargeMap", "subtitle": "Nur benötigte Länder herunterladen" },
+        "es-ES": { "pill": "220k+ estaciones", "top": "Datos oficiales NAP", "accent": "y OpenChargeMap", "subtitle": "Descarga solo los países que visitas" },
+        "fr-FR": { "pill": "220k+ bornes", "top": "Données NAP officielles", "accent": "et OpenChargeMap", "subtitle": "Téléchargez uniquement vos pays" },
+        "ja-JP": { "pill": "22万件以上の充電拠点", "top": "公式NAPデータ", "accent": "＋ OpenChargeMap", "subtitle": "必要な国だけダウンロード" },
+        "zh-CN": { "pill": "22万+ 充电站", "top": "官方 NAP 数据", "accent": "叠加 OpenChargeMap", "subtitle": "按需下载要去的国家" },
+        "hi-IN": { "pill": "2.2 लाख+ स्टेशन", "top": "आधिकारिक NAP डेटा", "accent": "और OpenChargeMap", "subtitle": "केवल ज़रूरी देशों के पैक डाउनलोड करें" },
+        "ar": { "pill": "أكثر من 220 ألف محطة", "top": "بيانات NAP الرسمية", "accent": "مع OpenChargeMap", "subtitle": "نزّل الدول التي تسافر إليها فقط" }
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Cargadores EV</string>
+    <string name="nav_map">Mapa</string>
+    <string name="nav_packs">Offline</string>
+    <string name="nav_profile">Vehículo</string>
+    <string name="search_placeholder">Buscar ciudad, calle u operador</string>
+    <string name="empty_packs_banner">Descarga un paquete de país para uso sin conexión y Android Auto.</string>
+    <string name="action_my_location">Mi ubicación</string>
+    <string name="action_navigate">Navegar</string>
+    <string name="action_favorite">Guardar</string>
+    <string name="action_unfavorite">Guardado</string>
+    <string name="action_search">Buscar</string>
+    <string name="action_refresh">Actualizar</string>
+    <string name="action_retry">Reintentar</string>
+    <string name="action_download">Descargar</string>
+    <string name="action_update">Actualizar</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="packs_title">Paquetes de Europa</string>
+    <string name="packs_loading">Cargando catálogo…</string>
+    <string name="badge_recommended">Cerca de ti</string>
+    <string name="badge_live">En vivo</string>
+    <string name="badge_official">NAP Oficial</string>
+    <string name="profile_title">Perfil del vehículo</string>
+    <string name="label_connectors">Conectores</string>
+    <string name="label_min_power">Potencia mínima</string>
+    <string name="label_dc_only">Solo carga rápida DC</string>
+    <string name="label_live_status">Estado en vivo</string>
+    <string name="status_available">Disponible</string>
+    <string name="status_occupied">Ocupado</string>
+    <string name="status_out_of_order">Fuera de servicio</string>
+    <string name="status_unknown">Desconocido</string>
+    <string name="car_preset_profile">Perfil</string>
+    <string name="car_preset_favorites">Favoritos</string>
+    <string name="car_preset_all">Todos</string>
+    <string name="car_live_free">%1$d/%2$d libres</string>
+    <string name="car_no_packs_message">Descarga al menos un paquete de país en tu teléfono.</string>
+    <string name="car_no_chargers_found">No hay cargadores cercanos con este filtro.</string>
+    <string name="car_search_hint">Ciudad, calle u operador</string>
+    <string name="car_permission_message">Se necesita permiso de ubicación para buscar cargadores cercanos.</string>
+    <string name="car_grant_permission">Permitir</string>
+    <string name="android_auto_title">Android Auto</string>
+    <string name="android_auto_desc">Tu perfil filtra automáticamente los 6 cargadores más cercanos con navegación en un toque.</string>
+    <string name="attribution_title">Fuentes de datos</string>
+    <string name="attribution_body">EIPA (PL), BNetzA (DE), IRVE (FR), NDW (NL), BEEV (BE), OpenChargeMap (CC BY 4.0) y OpenFreeMap / OpenStreetMap.</string>
+</resources>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bornes EV</string>
+    <string name="nav_map">Carte</string>
+    <string name="nav_packs">Hors ligne</string>
+    <string name="nav_profile">Véhicule</string>
+    <string name="search_placeholder">Ville, rue ou opérateur</string>
+    <string name="empty_packs_banner">Téléchargez un pays pour la recherche hors ligne et Android Auto.</string>
+    <string name="action_my_location">Ma position</string>
+    <string name="action_navigate">Naviguer</string>
+    <string name="action_favorite">Favori</string>
+    <string name="action_unfavorite">Enregistré</string>
+    <string name="action_search">Rechercher</string>
+    <string name="action_refresh">Actualiser</string>
+    <string name="action_retry">Réessayer</string>
+    <string name="action_download">Télécharger</string>
+    <string name="action_update">Mettre à jour</string>
+    <string name="action_delete">Supprimer</string>
+    <string name="packs_title">Packs européens</string>
+    <string name="packs_loading">Chargement du catalogue…</string>
+    <string name="badge_recommended">À proximité</string>
+    <string name="badge_live">En direct</string>
+    <string name="badge_official">NAP officiel</string>
+    <string name="profile_title">Profil du véhicule</string>
+    <string name="label_connectors">Connecteurs</string>
+    <string name="label_min_power">Puissance minimale</string>
+    <string name="label_dc_only">Charge rapide DC uniquement</string>
+    <string name="label_live_status">État en direct</string>
+    <string name="status_available">Disponible</string>
+    <string name="status_occupied">Occupée</string>
+    <string name="status_out_of_order">Hors service</string>
+    <string name="status_unknown">Inconnu</string>
+    <string name="car_preset_profile">Profil</string>
+    <string name="car_preset_favorites">Favoris</string>
+    <string name="car_preset_all">Tout</string>
+    <string name="car_live_free">%1$d/%2$d libres</string>
+    <string name="car_no_packs_message">Téléchargez au moins un pack pays sur votre téléphone.</string>
+    <string name="car_no_chargers_found">Aucune borne proche ne correspond au filtre.</string>
+    <string name="car_search_hint">Ville, rue ou opérateur</string>
+    <string name="car_permission_message">L’autorisation de localisation est requise pour trouver les bornes proches.</string>
+    <string name="car_grant_permission">Autoriser</string>
+    <string name="android_auto_title">Android Auto</string>
+    <string name="android_auto_desc">Votre profil filtre automatiquement les 6 bornes les plus proches avec navigation en un geste.</string>
+    <string name="attribution_title">Sources de données</string>
+    <string name="attribution_body">EIPA (PL), BNetzA (DE), IRVE (FR), NDW (NL), BEEV (BE), OpenChargeMap (CC BY 4.0) et OpenFreeMap / OpenStreetMap.</string>
+</resources>

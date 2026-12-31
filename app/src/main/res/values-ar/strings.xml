@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">شواحن EV</string>
+    <string name="nav_map">الخريطة</string>
+    <string name="nav_packs">دون إنترنت</string>
+    <string name="nav_profile">المركبة</string>
+    <string name="search_placeholder">ابحث عن مدينة أو شارع أو مشغّل</string>
+    <string name="empty_packs_banner">نزّل حزمة دولة للبحث بدون إنترنت و Android Auto.</string>
+    <string name="action_my_location">موقعي</string>
+    <string name="action_navigate">الملاحة</string>
+    <string name="action_favorite">حفظ</string>
+    <string name="action_unfavorite">محفوظ</string>
+    <string name="action_search">بحث</string>
+    <string name="action_refresh">تحديث</string>
+    <string name="action_retry">إعادة</string>
+    <string name="action_download">تنزيل</string>
+    <string name="action_update">تحديث</string>
+    <string name="action_delete">حذف</string>
+    <string name="packs_title">حزم الدول الأوروبية</string>
+    <string name="packs_loading">جاري تحميل القائمة…</string>
+    <string name="badge_recommended">بالقرب منك</string>
+    <string name="badge_live">مباشر</string>
+    <string name="badge_official">رسمي NAP</string>
+    <string name="profile_title">ملف المركبة</string>
+    <string name="label_connectors">الموصلات</string>
+    <string name="label_min_power">القدرة الدنيا</string>
+    <string name="label_dc_only">شواحن DC السريعة فقط</string>
+    <string name="label_live_status">الحالة المباشرة</string>
+    <string name="status_available">متاح</string>
+    <string name="status_occupied">مشغول</string>
+    <string name="status_out_of_order">معطّل</string>
+    <string name="status_unknown">غير معروف</string>
+    <string name="car_preset_profile">الملف</string>
+    <string name="car_preset_favorites">المفضلة</string>
+    <string name="car_preset_all">الكل</string>
+    <string name="car_live_free">%1$d/%2$d متاح</string>
+    <string name="car_no_packs_message">نزّل حزمة دولة واحدة على الأقل على هاتفك.</string>
+    <string name="car_no_chargers_found">لا توجد شواحن قريبة مطابقة للتصفية.</string>
+    <string name="car_search_hint">مدينة أو شارع أو مشغّل</string>
+    <string name="car_permission_message">إذن الموقع مطلوب للعثور على أقرب شواحن EV.</string>
+    <string name="car_grant_permission">سماح</string>
+    <string name="android_auto_title">Android Auto</string>
+    <string name="android_auto_desc">يقوم ملف مركبتك تلقائيًا بتصفية أقرب 6 شواحن مع ملاحة بلمسة واحدة.</string>
+    <string name="attribution_title">مصادر البيانات</string>
+    <string name="attribution_body">EIPA (PL), BNetzA (DE), IRVE (FR), NDW (NL), BEEV (BE), OpenChargeMap (CC BY 4.0) و OpenFreeMap / OpenStreetMap.</string>
+</resources>

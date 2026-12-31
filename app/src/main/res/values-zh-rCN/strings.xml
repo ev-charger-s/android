@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EV 充电桩</string>
+    <string name="nav_map">地图</string>
+    <string name="nav_packs">离线包</string>
+    <string name="nav_profile">车辆</string>
+    <string name="search_placeholder">搜索城市、街道或运营商</string>
+    <string name="empty_packs_banner">下载国家离线包以启用离线搜索和 Android Auto。</string>
+    <string name="action_my_location">我的位置</string>
+    <string name="action_navigate">导航</string>
+    <string name="action_favorite">收藏</string>
+    <string name="action_unfavorite">已收藏</string>
+    <string name="action_search">搜索</string>
+    <string name="action_refresh">刷新</string>
+    <string name="action_retry">重试</string>
+    <string name="action_download">下载</string>
+    <string name="action_update">更新</string>
+    <string name="action_delete">删除</string>
+    <string name="packs_title">欧洲国家离线包</string>
+    <string name="packs_loading">正在加载目录…</string>
+    <string name="badge_recommended">附近推荐</string>
+    <string name="badge_live">实时</string>
+    <string name="badge_official">官方 NAP</string>
+    <string name="profile_title">车辆配置</string>
+    <string name="label_connectors">接口类型</string>
+    <string name="label_min_power">最低功率</string>
+    <string name="label_dc_only">仅直流快充</string>
+    <string name="label_live_status">实时状态</string>
+    <string name="status_available">空闲</string>
+    <string name="status_occupied">占用</string>
+    <string name="status_out_of_order">故障</string>
+    <string name="status_unknown">未知</string>
+    <string name="car_preset_profile">配置</string>
+    <string name="car_preset_favorites">收藏</string>
+    <string name="car_preset_all">全部</string>
+    <string name="car_live_free">%1$d/%2$d 空闲</string>
+    <string name="car_no_packs_message">请先在手机上下载至少一个国家离线包。</string>
+    <string name="car_no_chargers_found">附近没有符合当前筛选条件的充电桩。</string>
+    <string name="car_search_hint">城市、街道或运营商</string>
+    <string name="car_permission_message">需要位置权限才能查找附近的充电桩。</string>
+    <string name="car_grant_permission">允许</string>
+    <string name="android_auto_title">Android Auto</string>
+    <string name="android_auto_desc">车辆配置会在 Android Auto 中自动筛选最近的 6 个充电站，并支持一键导航。</string>
+    <string name="attribution_title">数据来源</string>
+    <string name="attribution_body">EIPA (PL), BNetzA (DE), IRVE (FR), NDW (NL), BEEV (BE), OpenChargeMap (CC BY 4.0) 与 OpenFreeMap / OpenStreetMap。</string>
+</resources>

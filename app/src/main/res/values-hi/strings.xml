@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EV चार्जर</string>
+    <string name="nav_map">नक्शा</string>
+    <string name="nav_packs">ऑफ़लाइन</string>
+    <string name="nav_profile">वाहन</string>
+    <string name="search_placeholder">शहर, सड़क या ऑपरेटर खोजें</string>
+    <string name="empty_packs_banner">ऑफ़लाइन खोज और Android Auto के लिए देश पैक डाउनलोड करें।</string>
+    <string name="action_my_location">मेरा स्थान</string>
+    <string name="action_navigate">नेविगेट</string>
+    <string name="action_favorite">सेव</string>
+    <string name="action_unfavorite">सेव्ड</string>
+    <string name="action_search">खोजें</string>
+    <string name="action_refresh">रिफ़्रेश</string>
+    <string name="action_retry">पुनः प्रयास</string>
+    <string name="action_download">डाउनलोड</string>
+    <string name="action_update">अपडेट</string>
+    <string name="action_delete">हटाएं</string>
+    <string name="packs_title">यूरोपीय देश पैक</string>
+    <string name="packs_loading">कैटलॉग लोड हो रहा है…</string>
+    <string name="badge_recommended">आपके पास</string>
+    <string name="badge_live">लाइव</string>
+    <string name="badge_official">आधिकारिक NAP</string>
+    <string name="profile_title">वाहन प्रोफ़ाइल</string>
+    <string name="label_connectors">कनेक्टर</string>
+    <string name="label_min_power">न्यूनतम पावर</string>
+    <string name="label_dc_only">केवल DC फ़ास्ट चार्जर</string>
+    <string name="label_live_status">लाइव स्थिति</string>
+    <string name="status_available">उपलब्ध</string>
+    <string name="status_occupied">व्यस्त</string>
+    <string name="status_out_of_order">खराब</string>
+    <string name="status_unknown">अज्ञात</string>
+    <string name="car_preset_profile">प्रोफ़ाइल</string>
+    <string name="car_preset_favorites">पसंदीदा</string>
+    <string name="car_preset_all">सभी</string>
+    <string name="car_live_free">%1$d/%2$d खाली</string>
+    <string name="car_no_packs_message">ऑफ़लाइन देखने के लिए फ़ोन पर कम से कम एक देश पैक डाउनलोड करें।</string>
+    <string name="car_no_chargers_found">आस-पास इस फ़िल्टर से मेल खाने वाले चार्जर नहीं मिले।</string>
+    <string name="car_search_hint">शहर, सड़क या ऑपरेटर</string>
+    <string name="car_permission_message">नज़दीकी EV चार्जर खोजने के लिए लोकेशन अनुमति आवश्यक है।</string>
+    <string name="car_grant_permission">अनुमति दें</string>
+    <string name="android_auto_title">Android Auto</string>
+    <string name="android_auto_desc">आपकी वाहन प्रोफ़ाइल Android Auto में 6 सबसे नज़दीकी चार्जर स्वचालित रूप से फ़िल्टर करती है।</string>
+    <string name="attribution_title">डेटा स्रोत</string>
+    <string name="attribution_body">EIPA (PL), BNetzA (DE), IRVE (FR), NDW (NL), BEEV (BE), OpenChargeMap (CC BY 4.0) और OpenFreeMap / OpenStreetMap।</string>
+</resources>

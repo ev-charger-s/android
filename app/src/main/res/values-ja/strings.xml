@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EV充電器</string>
+    <string name="nav_map">地図</string>
+    <string name="nav_packs">オフライン</string>
+    <string name="nav_profile">車両</string>
+    <string name="search_placeholder">都市・通り・事業者を検索</string>
+    <string name="empty_packs_banner">オフライン検索とAndroid Auto用に国別パックをダウンロードしてください。</string>
+    <string name="action_my_location">現在地</string>
+    <string name="action_navigate">ナビ開始</string>
+    <string name="action_favorite">保存</string>
+    <string name="action_unfavorite">保存済み</string>
+    <string name="action_search">検索</string>
+    <string name="action_refresh">更新</string>
+    <string name="action_retry">再試行</string>
+    <string name="action_download">ダウンロード</string>
+    <string name="action_update">アップデート</string>
+    <string name="action_delete">削除</string>
+    <string name="packs_title">欧州各国パック</string>
+    <string name="packs_loading">カタログを読み込み中…</string>
+    <string name="badge_recommended">現在地付近</string>
+    <string name="badge_live">ライブ</string>
+    <string name="badge_official">公式NAP</string>
+    <string name="profile_title">車両プロフィール</string>
+    <string name="label_connectors">コネクタ</string>
+    <string name="label_min_power">最小出力</string>
+    <string name="label_dc_only">DC急速充電のみ</string>
+    <string name="label_live_status">空き状況</string>
+    <string name="status_available">利用可能</string>
+    <string name="status_occupied">使用中</string>
+    <string name="status_out_of_order">故障中</string>
+    <string name="status_unknown">不明</string>
+    <string name="car_preset_profile">プロフィール</string>
+    <string name="car_preset_favorites">お気に入り</string>
+    <string name="car_preset_all">すべて</string>
+    <string name="car_live_free">%1$d/%2$d 空き</string>
+    <string name="car_no_packs_message">スマートフォンで国別パックを1つ以上ダウンロードしてください。</string>
+    <string name="car_no_chargers_found">条件に合う充電器が近くに見つかりません。</string>
+    <string name="car_search_hint">都市・通り・事業者</string>
+    <string name="car_permission_message">近くの充電器を探すには位置情報の許可が必要です。</string>
+    <string name="car_grant_permission">許可する</string>
+    <string name="android_auto_title">Android Auto</string>
+    <string name="android_auto_desc">車両プロフィールに応じて最寄りの6件を自動表示し、ワンタップでナビを開始できます。</string>
+    <string name="attribution_title">データソース</string>
+    <string name="attribution_body">EIPA (PL), BNetzA (DE), IRVE (FR), NDW (NL), BEEV (BE), OpenChargeMap (CC BY 4.0) &amp; OpenFreeMap / OpenStreetMap.</string>
+</resources>
