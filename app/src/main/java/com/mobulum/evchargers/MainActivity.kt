@@ -1,4 +1,4 @@
-package com.mobulum.evchargers.ui
+package com.mobulum.evchargers
 
 import android.Manifest
 import android.content.Intent
@@ -36,6 +36,9 @@ import com.mobulum.evchargers.AppContainer
 import com.mobulum.evchargers.EvChargersApp
 import com.mobulum.evchargers.R
 import com.mobulum.evchargers.model.ChargerStation
+import com.mobulum.evchargers.ui.MapScreen
+import com.mobulum.evchargers.ui.PacksScreen
+import com.mobulum.evchargers.ui.ProfileScreen
 import com.mobulum.evchargers.ui.theme.EvChargersTheme
 import org.maplibre.android.MapLibre
 
