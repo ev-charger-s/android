@@ -1,6 +1,7 @@
 package com.mobulum.evchargers.ui
 
 import android.graphics.Color
+import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -29,6 +30,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -159,6 +161,12 @@ fun MapScreen(
                 )
             }
             visibleStations = loaded
+            val currentStyle = map.style
+            val loadedFlag = currentStyle?.isFullyLoaded == true
+            Log.d("EvMap", "Loaded ${loaded.size} stations (styleLoaded=$loadedFlag, mask=$activeConnectorMask, minKw=$activeMinPower)")
+            if (loadedFlag) {
+                currentStyle?.getSourceAs<GeoJsonSource>(SOURCE_STATIONS)?.setGeoJson(buildGeoJson(loaded))
+            }
         }
     }
 
@@ -227,6 +235,7 @@ fun MapScreen(
                                 setFilter(Expression.has("point_count"))
                                 setProperties(
                                     PropertyFactory.textField(Expression.toString(Expression.get("point_count"))),
+                                    PropertyFactory.textFont(arrayOf("Noto Sans Regular")),
                                     PropertyFactory.textSize(12f),
                                     PropertyFactory.textColor(Color.WHITE),
                                 )
@@ -276,71 +285,81 @@ fun MapScreen(
             },
         )
 
-        Column(
+        Surface(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            shape = MaterialTheme.shapes.large,
+            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
+            tonalElevation = 4.dp,
+            shadowElevation = 6.dp,
         ) {
-            OutlinedTextField(
-                value = searchQuery,
-                onValueChange = { searchQuery = it },
-                modifier = Modifier.fillMaxWidth(),
-                singleLine = true,
-                placeholder = { Text(stringResource(R.string.search_placeholder)) },
-                leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
-            )
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(10.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                OutlinedTextField(
+                    value = searchQuery,
+                    onValueChange = { searchQuery = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    placeholder = { Text(stringResource(R.string.search_placeholder)) },
+                    leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                )
 
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                item {
-                    FilterChip(
-                        selected = activeMinPower == 0.0 && activeConnectorMask == ConnectorType.ALL_MASK,
-                        onClick = {
-                            activeMinPower = 0.0
-                            activeConnectorMask = ConnectorType.ALL_MASK
-                        },
-                        label = { Text(stringResource(R.string.car_preset_all)) },
-                    )
-                }
-                items(listOf(22.0, 50.0, 150.0)) { kw ->
-                    FilterChip(
-                        selected = activeMinPower == kw,
-                        onClick = { activeMinPower = if (activeMinPower == kw) 0.0 else kw },
-                        label = { Text("≥${kw.toInt()} kW") },
-                    )
-                }
-                items(listOf(ConnectorType.CCS2, ConnectorType.TYPE2, ConnectorType.CHADEMO)) { conn ->
-                    val isSelected = (activeConnectorMask and conn.bit) != 0 && activeConnectorMask != ConnectorType.ALL_MASK
-                    FilterChip(
-                        selected = isSelected,
-                        onClick = {
-                            activeConnectorMask = if (activeConnectorMask == conn.bit) {
-                                ConnectorType.ALL_MASK
-                            } else {
-                                conn.bit
-                            }
-                        },
-                        label = { Text(conn.label) },
-                    )
-                }
-            }
-
-            if (installedPacks.isEmpty()) {
-                Card(modifier = Modifier.fillMaxWidth()) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(12.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            text = stringResource(R.string.empty_packs_banner),
-                            style = MaterialTheme.typography.bodyMedium,
-                            modifier = Modifier.weight(1f),
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    item {
+                        FilterChip(
+                            selected = activeMinPower == 0.0 && activeConnectorMask == ConnectorType.ALL_MASK,
+                            onClick = {
+                                activeMinPower = 0.0
+                                activeConnectorMask = ConnectorType.ALL_MASK
+                            },
+                            label = { Text(stringResource(R.string.car_preset_all)) },
                         )
-                        Button(onClick = onOpenPacks) {
-                            Text(stringResource(R.string.nav_packs))
+                    }
+                    items(listOf(22.0, 50.0, 150.0)) { kw ->
+                        FilterChip(
+                            selected = activeMinPower == kw,
+                            onClick = { activeMinPower = if (activeMinPower == kw) 0.0 else kw },
+                            label = { Text("≥${kw.toInt()} kW") },
+                        )
+                    }
+                    items(listOf(ConnectorType.CCS2, ConnectorType.TYPE2, ConnectorType.CHADEMO)) { conn ->
+                        val isSelected = (activeConnectorMask and conn.bit) != 0 && activeConnectorMask != ConnectorType.ALL_MASK
+                        FilterChip(
+                            selected = isSelected,
+                            onClick = {
+                                activeConnectorMask = if (activeConnectorMask == conn.bit) {
+                                    ConnectorType.ALL_MASK
+                                } else {
+                                    conn.bit
+                                }
+                            },
+                            label = { Text(conn.label) },
+                        )
+                    }
+                }
+
+                if (installedPacks.isEmpty()) {
+                    Card(modifier = Modifier.fillMaxWidth()) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(12.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                text = stringResource(R.string.empty_packs_banner),
+                                style = MaterialTheme.typography.bodyMedium,
+                                modifier = Modifier.weight(1f),
+                            )
+                            Button(onClick = onOpenPacks) {
+                                Text(stringResource(R.string.nav_packs))
+                            }
                         }
                     }
                 }

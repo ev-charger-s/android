@@ -1,0 +1,17 @@
+Ładowarki EV to szybka, otwarta i dbająca o prywatność wyszukiwarka stacji ładowania w Europie — na telefon oraz Android Auto.
+
+Bez konta, bez abonamentu, bez reklam i śledzenia. Pobierasz tylko paczki krajów, po których jeździsz, i błyskawicznie wyszukujesz spośród 220 000+ stacji nawet w garażu podziemnym i bez zasięgu.
+
+Najważniejsze funkcje:
+- Android Auto (POI): Automatycznie pokazuje 6 najbliższych ładowarek zgodnych z profilem auta i uruchamia nawigację jednym kliknięciem w Google Maps lub Waze.
+- Paczki offline SQLite + R-Tree: Lekkie pakiety dla każdego kraju z oficjalnych rejestrów (Polska EIPA, Niemcy BNetzA, Francja IRVE, Holandia NDW, Belgia BEEV) oraz OpenChargeMap (CC BY 4.0) dla reszty Europy.
+- Profil pojazdu: Ustaw raz swoje złącza (CCS2, Type 2, CHAdeMO, Tesla, Type 1/CCS1), minimalną moc (22–250+ kW) i tryb tylko DC.
+- Szybka mapa MapLibre: Płynne klastrowanie na wektorowych kafelkach OpenFreeMap / OpenStreetMap.
+- Status i ceny na żywo: Nieblokujące pobieranie dostępności i cen tam, gdzie dostępne są otwarte źródła (m.in. Polska EIPA).
+- Ulubione i szybkie wyszukiwanie: Zapisuj sprawdzone stacje i szukaj po mieście, ulicy lub operatorze.
+- Pełna prywatność: Lokalizacja GPS nie opuszcza urządzenia. Zero logowania i trackerów.
+
+Źródła danych:
+EIPA (PL), BNetzA (DE), IRVE (FR), NDW (NL), BEEV (BE), OpenChargeMap (CC BY 4.0), OpenFreeMap / OpenStreetMap.
+
+Polityka prywatności: https://github.com/ev-charger-s/android/blob/main/PRIVACY_POLICY.md

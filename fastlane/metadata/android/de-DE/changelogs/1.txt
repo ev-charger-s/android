@@ -1,0 +1,7 @@
+Erstveröffentlichung (v1.0.0):
+- Offline-Länderpakete für Europa (SQLite + R-Tree)
+- Android Auto POI: 6 nächste Stationen & 1-Tipp-Navigation
+- MapLibre-Vektorkarte mit Clustering
+- Fahrzeugprofil und Favoriten
+- Live-Status für Polen (EIPA)
+- 9 Sprachen

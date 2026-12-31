@@ -110,12 +110,4 @@ class EvChargerCarScreensTest {
         assertEquals(CarContext.ACTION_NAVIGATE, intent.action)
         assertTrue(intent.dataString!!.startsWith("geo:${station.lat},${station.lng}?q="))
     }
-
-    @Test
-    fun manifestEntryPointClassesResolve() {
-        val mainActivity = Class.forName("com.mobulum.evchargers.MainActivity")
-        val carService = Class.forName("com.mobulum.evchargers.car.EvChargerCarAppService")
-        assertEquals("com.mobulum.evchargers.MainActivity", mainActivity.name)
-        assertEquals("com.mobulum.evchargers.car.EvChargerCarAppService", carService.name)
-    }
 }

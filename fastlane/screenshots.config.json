@@ -5,6 +5,23 @@
   "fallbackLocale": "en-US",
   "locales": ["en-US", "pl-PL", "de-DE", "es-ES", "fr-FR", "ja-JP", "zh-CN", "hi-IN", "ar"],
   "deviceTypes": ["phoneScreenshots"],
+  "featureGraphic": {
+    "enabled": true,
+    "iconPath": "fastlane/metadata/android/en-US/images/icon.png",
+    "previewSourcePattern": "01_map",
+    "pills": ["Android Auto", "Offline", "220k+ EVSE", "MapLibre"],
+    "copy": {
+      "en-US": { "tagline": "Offline European EV charger map & Android Auto POI" },
+      "pl-PL": { "tagline": "Offline mapa ładowarek EV w Europie i Android Auto" },
+      "de-DE": { "tagline": "Offline-Ladekarte für Europa & Android Auto" },
+      "es-ES": { "tagline": "Mapa offline de cargadores EV y Android Auto" },
+      "fr-FR": { "tagline": "Carte hors ligne des bornes EV & Android Auto" },
+      "ja-JP": { "tagline": "欧州EV充電器オフライン検索・Android Auto対応" },
+      "zh-CN": { "tagline": "欧洲离线 EV 充电桩地图与 Android Auto" },
+      "hi-IN": { "tagline": "ऑफ़लाइन यूरोपीय EV चार्जर मैप और Android Auto" },
+      "ar": { "tagline": "خريطة شواحن EV دون إنترنت مع Android Auto" }
+    }
+  },
   "slides": [
     {
       "output": "01_map.png",
@@ -23,35 +40,35 @@
       }
     },
     {
-      "output": "02_android_auto.png",
-      "sourcePattern": "02_android_auto",
-      "accent": "#06B6D4",
+      "output": "02_station.png",
+      "sourcePattern": "02_station",
+      "accent": "#F59E0B",
       "copy": {
-        "en-US": { "pill": "Android Auto POI", "top": "Built for the road", "accent": "on Android Auto", "subtitle": "6 nearest matches with one-tap navigation" },
-        "pl-PL": { "pill": "Android Auto POI", "top": "Gotowa do trasy", "accent": "w Android Auto", "subtitle": "6 najbliższych stacji i nawigacja 1 tapem" },
-        "de-DE": { "pill": "Android Auto POI", "top": "Für unterwegs gemacht", "accent": "in Android Auto", "subtitle": "6 nächste Stationen & 1-Tipp-Navigation" },
-        "es-ES": { "pill": "Android Auto POI", "top": "Hecha para la ruta", "accent": "en Android Auto", "subtitle": "6 estaciones cercanas y navegación rápida" },
-        "fr-FR": { "pill": "Android Auto POI", "top": "Pensée pour la route", "accent": "sur Android Auto", "subtitle": "6 bornes proches, navigation en un geste" },
-        "ja-JP": { "pill": "Android Auto POI", "top": "ドライブに最適", "accent": "Android Auto対応", "subtitle": "最寄り6件をワンタップでナビ開始" },
-        "zh-CN": { "pill": "Android Auto POI", "top": "专为驾驶打造", "accent": "原生 Android Auto", "subtitle": "自动显示最近 6 站，一键导航" },
-        "hi-IN": { "pill": "Android Auto POI", "top": "सफ़र के लिए तैयार", "accent": "Android Auto पर", "subtitle": "6 सबसे नज़दीकी स्टेशन और 1-टैप नेविगेशन" },
-        "ar": { "pill": "Android Auto POI", "top": "مصممة للطريق", "accent": "على Android Auto", "subtitle": "أقرب 6 شواحن مع ملاحة بلمسة واحدة" }
+        "en-US": { "pill": "Live Status & Pricing", "top": "Inspect power,", "accent": "status & navigate", "subtitle": "Connectors, availability and 1-tap routing" },
+        "pl-PL": { "pill": "Status i ceny na żywo", "top": "Sprawdź moc,", "accent": "dostępność i jedź", "subtitle": "Złącza, ceny i nawigacja jednym kliknięciem" },
+        "de-DE": { "pill": "Live-Status & Preise", "top": "Leistung prüfen", "accent": "& sofort starten", "subtitle": "Stecker, Status und 1-Tipp-Navigation" },
+        "es-ES": { "pill": "Estado y precios en vivo", "top": "Consulta potencia", "accent": "y navega al instante", "subtitle": "Conectores, estado y ruta en un toque" },
+        "fr-FR": { "pill": "État & tarifs en direct", "top": "Vérifiez la puissance", "accent": "et lancez la route", "subtitle": "Connecteurs, statut et navigation rapide" },
+        "ja-JP": { "pill": "空き状況・料金表示", "top": "出力と空き状況", "accent": "をすぐ確認", "subtitle": "コネクタ情報とワンタップナビ" },
+        "zh-CN": { "pill": "实时状态与价格", "top": "快速查看功率", "accent": "状态并一键导航", "subtitle": "接口明细、可用状态与即时路线" },
+        "hi-IN": { "pill": "लाइव स्थिति और कीमतें", "top": "पावर व स्थिति देखें", "accent": "और तुरंत नेविगेट करें", "subtitle": "कनेक्टर विवरण और 1-टैप रूटिंग" },
+        "ar": { "pill": "الحالة والأسعار مباشرة", "top": "تحقق من القدرة", "accent": "والحالة وانطلق فورًا", "subtitle": "تفاصيل الموصلات وملاحة بلمسة واحدة" }
       }
     },
     {
-      "output": "03_packs.png",
-      "sourcePattern": "03_packs",
+      "output": "03_profile.png",
+      "sourcePattern": "03_profile",
       "accent": "#10B981",
       "copy": {
-        "en-US": { "pill": "220k+ Stations", "top": "Official NAP data", "accent": "plus OpenChargeMap", "subtitle": "Download only the countries you drive in" },
-        "pl-PL": { "pill": "220 tys.+ stacji", "top": "Oficjalne rejestry NAP", "accent": "i OpenChargeMap", "subtitle": "Pobierasz tylko kraje, po których jeździsz" },
-        "de-DE": { "pill": "220.000+ Stationen", "top": "Offizielle NAP-Daten", "accent": "plus OpenChargeMap", "subtitle": "Nur benötigte Länder herunterladen" },
-        "es-ES": { "pill": "220k+ estaciones", "top": "Datos oficiales NAP", "accent": "y OpenChargeMap", "subtitle": "Descarga solo los países que visitas" },
-        "fr-FR": { "pill": "220k+ bornes", "top": "Données NAP officielles", "accent": "et OpenChargeMap", "subtitle": "Téléchargez uniquement vos pays" },
-        "ja-JP": { "pill": "22万件以上の充電拠点", "top": "公式NAPデータ", "accent": "＋ OpenChargeMap", "subtitle": "必要な国だけダウンロード" },
-        "zh-CN": { "pill": "22万+ 充电站", "top": "官方 NAP 数据", "accent": "叠加 OpenChargeMap", "subtitle": "按需下载要去的国家" },
-        "hi-IN": { "pill": "2.2 लाख+ स्टेशन", "top": "आधिकारिक NAP डेटा", "accent": "और OpenChargeMap", "subtitle": "केवल ज़रूरी देशों के पैक डाउनलोड करें" },
-        "ar": { "pill": "أكثر من 220 ألف محطة", "top": "بيانات NAP الرسمية", "accent": "مع OpenChargeMap", "subtitle": "نزّل الدول التي تسافر إليها فقط" }
+        "en-US": { "pill": "Android Auto Ready", "top": "Set your vehicle", "accent": "profile once", "subtitle": "Auto-filters the 6 nearest matches on road" },
+        "pl-PL": { "pill": "Gotowe na Android Auto", "top": "Ustaw profil auta", "accent": "tylko raz", "subtitle": "Automatycznie filtruje 6 najbliższych stacji" },
+        "de-DE": { "pill": "Bereit für Android Auto", "top": "Fahrzeugprofil", "accent": "einmal einrichten", "subtitle": "Filtert unterwegs die 6 nächsten Stationen" },
+        "es-ES": { "pill": "Listo para Android Auto", "top": "Configura tu perfil", "accent": "una sola vez", "subtitle": "Filtra automáticamente las 6 más cercanas" },
+        "fr-FR": { "pill": "Prêt pour Android Auto", "top": "Réglez votre profil", "accent": "une seule fois", "subtitle": "Filtre auto des 6 bornes les plus proches" },
+        "ja-JP": { "pill": "Android Auto 対応", "top": "車両プロフィール", "accent": "を一度だけ設定", "subtitle": "走行中に最寄り6件を自動フィルタ" },
+        "zh-CN": { "pill": "支持 Android Auto", "top": "一次配置车辆", "accent": "上路自动筛选", "subtitle": "自动展示最近的 6 个匹配充电站" },
+        "hi-IN": { "pill": "Android Auto तैयार", "top": "वाहन प्रोफ़ाइल", "accent": "एक बार सेट करें", "subtitle": "रास्ते में 6 सबसे नज़दीकी स्टेशन फ़िल्टर करें" },
+        "ar": { "pill": "جاهز لـ Android Auto", "top": "اضبط ملف مركبتك", "accent": "مرة واحدة فقط", "subtitle": "يصفّي تلقائيًا أقرب 6 محطات على الطريق" }
       }
     }
   ]

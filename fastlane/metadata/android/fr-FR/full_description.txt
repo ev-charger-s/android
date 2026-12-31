@@ -1,0 +1,11 @@
+Bornes EV est une application rapide, open source et respectueuse de la vie privée pour trouver des bornes de recharge en Europe sur mobile et Android Auto.
+
+Sans compte, sans abonnement, sans publicité ni suivi. Téléchargez uniquement les pays souhaités et parcourez plus de 220 000 stations même sans réseau.
+
+Fonctionnalités :
+- Android Auto (POI) : Affiche automatiquement les 6 bornes les plus proches selon votre profil avec navigation en un geste vers Google Maps ou Waze.
+- Packs hors ligne SQLite + R-Tree : Registres officiels (FR IRVE, DE BNetzA, PL EIPA, NL NDW, BE BEEV) et OpenChargeMap (CC BY 4.0).
+- Profil du véhicule : Connecteurs (CCS2, Type 2, CHAdeMO, Tesla, Type 1/CCS1), puissance minimale (22–250+ kW) et DC uniquement.
+- Carte vectorielle MapLibre : Fluide avec OpenFreeMap / OpenStreetMap.
+- Disponibilité et tarifs en direct : Selon les flux ouverts disponibles (ex. Pologne EIPA).
+- Confidentialité : Votre position GPS reste strictement sur votre appareil.

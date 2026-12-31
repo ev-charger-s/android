@@ -17,9 +17,12 @@ open class StationRepository(
     private val packManager: PackManager?,
 ) {
     private val openDbs = ConcurrentHashMap<String, SQLiteDatabase>()
+    private val rtreeUnavailable = ConcurrentHashMap<String, Boolean>()
 
     fun invalidateDatabase(code: String) {
-        val removed = openDbs.remove(code.lowercase())
+        val cc = code.lowercase()
+        rtreeUnavailable.remove(cc)
+        val removed = openDbs.remove(cc)
         try {
             removed?.close()
         } catch (_: Exception) {
@@ -181,21 +184,25 @@ open class StationRepository(
         val out = mutableListOf<ChargerStation>()
         for ((code, file) in files) {
             val db = getOrOpen(code, file) ?: continue
-            val rows = querySingleDbBounds(db, args)
+            val rows = querySingleDbBounds(code, db, args)
             out.addAll(rows)
         }
         return out
     }
 
-    private fun querySingleDbBounds(db: SQLiteDatabase, args: Array<String>): List<ChargerStation> {
+    private fun querySingleDbBounds(code: String, db: SQLiteDatabase, args: Array<String>): List<ChargerStation> {
         val out = mutableListOf<ChargerStation>()
-        try {
-            db.rawQuery(StationSqlQueries.rtreeBoundsQuery(), args).use { cursor ->
-                while (cursor.moveToNext()) out.add(readStation(cursor))
+        if (rtreeUnavailable[code] != true) {
+            try {
+                db.rawQuery(StationSqlQueries.rtreeBoundsQuery(), args).use { cursor ->
+                    while (cursor.moveToNext()) out.add(readStation(cursor))
+                }
+                return out
+            } catch (e: SQLiteException) {
+                if (e.message?.contains("rtree", ignoreCase = true) == true) {
+                    rtreeUnavailable[code] = true
+                }
             }
-            return out
-        } catch (_: SQLiteException) {
-            // Fallback to B-Tree lat/lng index on ROMs without R-Tree support
         }
         try {
             db.rawQuery(StationSqlQueries.btreeFallbackBoundsQuery(), args).use { cursor ->

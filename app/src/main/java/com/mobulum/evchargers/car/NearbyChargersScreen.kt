@@ -265,12 +265,6 @@ class NearbyChargersScreen(
                     }
                     .build(),
             )
-            .addAction(
-                Action.Builder()
-                    .setTitle(carContext.getString(R.string.action_refresh))
-                    .setOnClickListener { refresh() }
-                    .build(),
-            )
             .build()
     }
 

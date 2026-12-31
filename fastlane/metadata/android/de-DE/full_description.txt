@@ -1,0 +1,14 @@
+EV-Ladesäulen ist ein schneller, offener und datenschutzfreundlicher Ladestationsfinder für Europa — für Smartphone und Android Auto.
+
+Ohne Konto, ohne Abo, ohne Werbung und ohne Tracking. Laden Sie nur die Länderpakete herunter, die Sie brauchen, und finden Sie über 220.000 Stationen blitzschnell auch ohne Mobilfunknetz.
+
+Funktionen:
+- Android Auto (POI): Zeigt automatisch die 6 nächsten passenden Stationen mit 1-Tipp-Navigation zu Google Maps oder Waze.
+- Offline SQLite + R-Tree Pakete: Offizielle NAP-Register (DE BNetzA, PL EIPA, FR IRVE, NL NDW, BE BEEV) sowie OpenChargeMap (CC BY 4.0) für Europa.
+- Fahrzeugprofil: Stecker (CCS2, Type 2, CHAdeMO, Tesla, Type 1/CCS1), Mindestleistung (22–250+ kW) und nur DC.
+- MapLibre-Vektorkarte: Flüssiges Clustering mit OpenFreeMap / OpenStreetMap.
+- Live-Status & Preise: Wo offene Feeds verfügbar sind (z. B. Polen EIPA).
+- Datenschutz: GPS bleibt lokal auf Ihrem Gerät. Keine Anmeldung, keine Tracker.
+
+Datenquellen:
+EIPA (PL), BNetzA (DE), IRVE (FR), NDW (NL), BEEV (BE), OpenChargeMap (CC BY 4.0), OpenFreeMap / OpenStreetMap.

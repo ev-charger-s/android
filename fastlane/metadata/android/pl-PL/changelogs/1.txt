@@ -1,0 +1,7 @@
+Pierwsze wydanie (v1.0.0):
+- Paczki offline krajów Europy (SQLite + R-Tree)
+- Android Auto POI: 6 najbliższych stacji, szybkie filtry i nawigacja 1 kliknięciem
+- Mapa wektorowa MapLibre z klastrowaniem i kartą szczegółów stacji
+- Profil auta (złącza, min. moc, tylko DC) oraz ulubione
+- Status i ceny na żywo dla Polski (EIPA)
+- Dostępne w 9 językach

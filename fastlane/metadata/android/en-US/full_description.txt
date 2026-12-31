@@ -1,0 +1,17 @@
+EV Chargers is a fast, open-source, privacy-first EV charging station finder for Europe — built for both your phone and Android Auto.
+
+No account, no subscription, no ads, and no tracking. Download only the European country packs you drive in and search 220,000+ stations instantly offline, even in underground garages or dead zones.
+
+Key Features:
+- Android Auto (POI): Automatically displays the 6 nearest stations matching your vehicle profile with one-tap navigation to Google Maps or Waze.
+- Offline SQLite + R-Tree Packs: Fast per-country downloads covering official national registries (Poland EIPA, Germany BNetzA, France IRVE, Netherlands NDW, Belgium BEEV) plus OpenChargeMap (CC BY 4.0) across Europe.
+- Vehicle Profile Filtering: Save your default connectors (CCS2, Type 2, CHAdeMO, Tesla, Type 1/CCS1), minimum power (22–250+ kW), and DC-only preference once on your phone.
+- Fast MapLibre Vector Map: Smooth clustering powered by OpenFreeMap / OpenStreetMap tiles with zero proprietary map lock-in.
+- Live Availability & Pricing: Non-blocking live status and pricing enrichment where open feeds are available (starting with Poland EIPA).
+- Favorites & Instant Search: Save trusted stops and search cities, streets, or operators in milliseconds.
+- Privacy First: GPS coordinates stay strictly on your device. No sign-in, no analytics, no personal data collected.
+
+Data Sources:
+EIPA (PL), BNetzA (DE), IRVE (FR), NDW (NL), BEEV (BE), OpenChargeMap (CC BY 4.0), and OpenFreeMap / OpenStreetMap.
+
+Privacy policy: https://github.com/ev-charger-s/android/blob/main/PRIVACY_POLICY.md

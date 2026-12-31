@@ -8,4 +8,5 @@ keystore.properties
 *.keystore
 *.jks
 fastlane/play-store-credentials.json
+fastlane/report.xml
 .DS_Store

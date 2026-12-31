@@ -1,0 +1,11 @@
+EV 充电桩是一款快速、开源且注重隐私的欧洲电动汽车充电站查找工具，同时支持手机和 Android Auto。
+
+无需账号、无需订阅、无广告、无追踪。按需下载你要前往的欧洲国家离线包，即使在地下车库或无信号区域也能秒级检索超过 22 万个充电站。
+
+核心功能：
+- Android Auto (POI)：根据车辆配置自动显示最近的 6 个充电站，一键跳转 Google 地图或 Waze 导航。
+- 离线 SQLite + R-Tree 数据包：涵盖官方国家数据库（波兰 EIPA、德国 BNetzA、法国 IRVE、荷兰 NDW、比利时 BEEV）及 OpenChargeMap (CC BY 4.0)。
+- 车辆配置筛选：保存常用接口（CCS2、Type 2、CHAdeMO、Tesla、Type 1/CCS1）、最低功率（22–250+ kW）与仅直流快充。
+- MapLibre 矢量地图：基于 OpenFreeMap / OpenStreetMap，流畅聚合显示。
+- 实时状态与价格：在开放数据源地区（如波兰 EIPA）自动补充实时信息。
+- 隐私优先：GPS 定位仅保存在本地设备，绝不上传。

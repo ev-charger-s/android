@@ -1,0 +1,11 @@
+Cargadores EV es un buscador rápido, abierto y privado de estaciones de carga en Europa, diseñado para tu móvil y Android Auto.
+
+Sin cuenta, sin suscripciones, sin anuncios ni rastreadores. Descarga solo los países que visitas y consulta más de 220.000 estaciones al instante incluso sin cobertura.
+
+Funciones principales:
+- Android Auto (POI): Muestra automáticamente las 6 estaciones más cercanas según tu perfil con navegación en un toque hacia Google Maps o Waze.
+- Paquetes offline SQLite + R-Tree: Registros oficiales europeos (PL EIPA, DE BNetzA, FR IRVE, NL NDW, BE BEEV) y OpenChargeMap (CC BY 4.0).
+- Perfil del vehículo: Configura conectores (CCS2, Type 2, CHAdeMO, Tesla, Type 1/CCS1), potencia mínima (22–250+ kW) y solo DC.
+- Mapa vectorial MapLibre: Fluido y basado en OpenFreeMap / OpenStreetMap.
+- Estado en vivo y precios: Disponible donde existen fuentes abiertas (p. ej. Polonia EIPA).
+- Privacidad total: El GPS permanece únicamente en tu dispositivo.

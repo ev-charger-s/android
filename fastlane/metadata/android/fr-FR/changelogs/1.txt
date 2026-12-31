@@ -1,0 +1,7 @@
+Version initiale (v1.0.0) :
+- Packs pays hors ligne Europe (SQLite + R-Tree)
+- Android Auto POI : 6 bornes proches et navigation en un geste
+- Carte MapLibre avec regroupement
+- Profil véhicule et favoris
+- État en direct pour la Pologne (EIPA)
+- 9 langues

@@ -1,0 +1,7 @@
+Initial release (v1.0.0):
+- Offline European country packs (SQLite + R-Tree) for fast search without signal
+- Android Auto POI support: 6 nearest matches with quick filters and 1-tap navigation
+- MapLibre vector map with clustering and station details sheet
+- Vehicle profile (connectors, min power, DC-only) and favorites
+- Live status & pricing support for Poland (EIPA)
+- Localized in 9 languages
