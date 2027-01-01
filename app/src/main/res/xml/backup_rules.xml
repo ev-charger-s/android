@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Retain datastore/ev_chargers_prefs.preferences_pb while excluding offline packs/ -->
+    <include domain="file" path="." />
+    <exclude domain="file" path="packs/" />
+</full-backup-content>

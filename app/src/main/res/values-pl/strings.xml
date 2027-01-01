@@ -43,4 +43,8 @@
     <string name="android_auto_desc">Profil auta automatycznie filtruje 6 najbliższych ładowarek w Android Auto z nawigacją jednym kliknięciem do Google Maps lub Waze.</string>
     <string name="attribution_title">Źródła danych i licencje</string>
     <string name="attribution_body">EIPA (PL), BNetzA (DE), IRVE (FR), NDW (NL), BEEV (BE), OpenChargeMap (CC BY 4.0) oraz OpenFreeMap / OpenStreetMap.</string>
+    <string name="location_permission_title">Uprawnienie lokalizacji</string>
+    <string name="location_permission_denied_title">Lokalizacja jest wyłączona</string>
+    <string name="location_permission_denied_message">Dostęp do lokalizacji jest wyłączony. Otwórz ustawienia aplikacji, aby zezwolić na dostęp i wyśrodkować mapę na Twojej pozycji.</string>
+    <string name="action_open_settings">Otwórz ustawienia</string>
 </resources>

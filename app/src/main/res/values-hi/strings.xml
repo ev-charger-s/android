@@ -43,4 +43,8 @@
     <string name="android_auto_desc">आपकी वाहन प्रोफ़ाइल Android Auto में 6 सबसे नज़दीकी चार्जर स्वचालित रूप से फ़िल्टर करती है।</string>
     <string name="attribution_title">डेटा स्रोत</string>
     <string name="attribution_body">EIPA (PL), BNetzA (DE), IRVE (FR), NDW (NL), BEEV (BE), OpenChargeMap (CC BY 4.0) और OpenFreeMap / OpenStreetMap।</string>
+    <string name="location_permission_title">लोकेशन अनुमति</string>
+    <string name="location_permission_denied_title">लोकेशन अनुमति बंद है</string>
+    <string name="location_permission_denied_message">लोकेशन एक्सेस बंद है। मानचित्र को अपने स्थान पर केंद्रित करने के लिए ऐप सेटिंग्स खोलकर अनुमति दें।</string>
+    <string name="action_open_settings">सेटिंग्स खोलें</string>
 </resources>

@@ -3,6 +3,7 @@ package com.mobulum.evchargers.car
 import android.content.Intent
 import android.net.Uri
 import androidx.car.app.CarContext
+import androidx.car.app.HostException
 import androidx.car.app.Screen
 import androidx.car.app.model.Action
 import androidx.car.app.model.CarColor
@@ -10,6 +11,8 @@ import androidx.car.app.model.Pane
 import androidx.car.app.model.PaneTemplate
 import androidx.car.app.model.Row
 import androidx.car.app.model.Template
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import com.mobulum.evchargers.R
 import com.mobulum.evchargers.data.LiveStatusClient
@@ -19,6 +22,7 @@ import com.mobulum.evchargers.model.ChargerStation
 import com.mobulum.evchargers.model.ConnectorType
 import com.mobulum.evchargers.model.LiveAvailability
 import com.mobulum.evchargers.model.LivePointStatus
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -28,13 +32,19 @@ class ChargerDetailScreen(
     initialLive: Map<Long, LivePointStatus> = emptyMap(),
     private val liveStatusClient: LiveStatusClient? = null,
     private val preferences: UserPreferencesRepository? = null,
-) : Screen(carContext) {
+) : Screen(carContext), DefaultLifecycleObserver {
 
     private var liveMap: Map<Long, LivePointStatus> = initialLive
     private var isFavorite: Boolean = false
+    private var loadJob: Job? = null
 
     init {
-        lifecycleScope.launch {
+        lifecycle.addObserver(this)
+    }
+
+    override fun onStart(owner: LifecycleOwner) {
+        loadJob?.cancel()
+        loadJob = lifecycleScope.launch {
             preferences?.let {
                 isFavorite = it.favoritesFlow.first().contains(station.favoriteKey)
                 invalidate()
@@ -110,7 +120,11 @@ class ChargerDetailScreen(
                 .setTitle(carContext.getString(R.string.action_navigate))
                 .setBackgroundColor(CarColor.GREEN)
                 .setOnClickListener {
-                    carContext.startCarApp(buildNavigateIntent())
+                    try {
+                        carContext.startCarApp(buildNavigateIntent())
+                    } catch (_: HostException) {
+                        Unit
+                    }
                 }
                 .build(),
         )

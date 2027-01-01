@@ -43,4 +43,8 @@
     <string name="android_auto_desc">Tu perfil filtra automáticamente los 6 cargadores más cercanos con navegación en un toque.</string>
     <string name="attribution_title">Fuentes de datos</string>
     <string name="attribution_body">EIPA (PL), BNetzA (DE), IRVE (FR), NDW (NL), BEEV (BE), OpenChargeMap (CC BY 4.0) y OpenFreeMap / OpenStreetMap.</string>
+    <string name="location_permission_title">Permiso de ubicación</string>
+    <string name="location_permission_denied_title">Ubicación desactivada</string>
+    <string name="location_permission_denied_message">El acceso a la ubicación está desactivado. Abre los ajustes de la aplicación para permitirlo y centrar el mapa en tu posición.</string>
+    <string name="action_open_settings">Abrir ajustes</string>
 </resources>

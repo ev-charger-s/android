@@ -30,14 +30,17 @@ import com.mobulum.evchargers.model.LiveAvailability
 import com.mobulum.evchargers.model.LivePointStatus
 import com.mobulum.evchargers.model.StationWithDistance
 import com.mobulum.evchargers.model.VehicleProfile
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class NearbyChargersScreen(
     carContext: CarContext,
     private val stationRepository: StationRepository,
     private val liveStatusClient: LiveStatusClient?,
-    private val locationProvider: () -> GeoPoint?,
+    private val locationProvider: suspend () -> GeoPoint?,
     private val loadProfile: suspend () -> VehicleProfile,
     private val loadFavorites: suspend () -> Set<String>,
     private val containerForNav: AppContainer? = null,
@@ -47,7 +50,9 @@ class NearbyChargersScreen(
         carContext = carContext,
         stationRepository = container.stationRepository,
         liveStatusClient = container.liveStatusClient,
-        locationProvider = { container.locationProvider.getLastKnownLocation() },
+        locationProvider = {
+            withContext(Dispatchers.IO) { container.locationProvider.getLastKnownLocation() }
+        },
         loadProfile = { container.preferences.vehicleProfileFlow.first() },
         loadFavorites = { container.preferences.favoritesFlow.first() },
         containerForNav = container,
@@ -61,6 +66,7 @@ class NearbyChargersScreen(
     private var anchor: GeoPoint? = null
     private var items: List<StationWithDistance> = emptyList()
     private var liveMap: Map<Long, LivePointStatus> = emptyMap()
+    private var refreshJob: Job? = null
 
     init {
         lifecycle.addObserver(this)
@@ -76,9 +82,11 @@ class NearbyChargersScreen(
     }
 
     fun refresh() {
+        refreshJob?.cancel()
         isLoading = true
         invalidate()
-        lifecycleScope.launch {
+        refreshJob = lifecycleScope.launch {
+            containerForNav?.packManager?.ensureLoaded()
             hasAnyPack = stationRepository.hasAnyInstalledPack()
             val pos = locationProvider()
                 ?: containerForNav?.locationProvider?.getCurrentLocation(3_500L)

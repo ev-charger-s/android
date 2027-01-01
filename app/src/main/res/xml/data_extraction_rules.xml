@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <!-- Retain datastore/ev_chargers_prefs.preferences_pb while excluding offline packs/ -->
+    <cloud-backup>
+        <include domain="file" path="." />
+        <exclude domain="file" path="packs/" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="file" path="." />
+        <exclude domain="file" path="packs/" />
+    </device-transfer>
+</data-extraction-rules>

@@ -9,6 +9,9 @@ import org.json.JSONObject
 
 object PackManifestParser {
 
+    private val COUNTRY_CODE_REGEX = Regex("^[a-z]{2}$")
+    private val PACK_FILE_REGEX = Regex("^[a-z0-9._/-]+\\.sqlite\\.gz$")
+
     fun parse(jsonText: String): PackManifest {
         val root = JSONObject(jsonText)
         val schemaVersion = root.optInt("schema_version", 1)
@@ -21,7 +24,9 @@ object PackManifestParser {
             val code = item.optString("code", "").trim().lowercase()
             val file = item.optString("file", "").trim()
             val sha256 = item.optString("sha256", "").trim().lowercase()
-            if (code.length != 2 || file.isEmpty() || sha256.isEmpty()) continue
+            if (!COUNTRY_CODE_REGEX.matches(code) || sha256.isEmpty() || !isSafePackFile(file)) {
+                continue
+            }
 
             val bboxArr = item.optJSONArray("bbox")
             val bbox = if (bboxArr != null && bboxArr.length() == 4) {
@@ -58,6 +63,12 @@ object PackManifestParser {
             generatedAt = generatedAt,
             countries = countries.sortedBy { it.name },
         )
+    }
+
+    private fun isSafePackFile(file: String): Boolean {
+        if (file.isEmpty() || file.startsWith("/")) return false
+        if (!PACK_FILE_REGEX.matches(file)) return false
+        return file.split('/').none { it.isEmpty() || it == ".." || it == "." }
     }
 
     fun hasUpdate(remote: CountryPackInfo, installed: InstalledPack?): Boolean {

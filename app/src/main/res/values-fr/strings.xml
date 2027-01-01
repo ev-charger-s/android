@@ -43,4 +43,8 @@
     <string name="android_auto_desc">Votre profil filtre automatiquement les 6 bornes les plus proches avec navigation en un geste.</string>
     <string name="attribution_title">Sources de données</string>
     <string name="attribution_body">EIPA (PL), BNetzA (DE), IRVE (FR), NDW (NL), BEEV (BE), OpenChargeMap (CC BY 4.0) et OpenFreeMap / OpenStreetMap.</string>
+    <string name="location_permission_title">Autorisation de localisation</string>
+    <string name="location_permission_denied_title">Localisation désactivée</string>
+    <string name="location_permission_denied_message">L\'accès à la localisation est désactivé. Ouvrez les paramètres de l\'application pour l\'autoriser et centrer la carte sur votre position.</string>
+    <string name="action_open_settings">Ouvrir les paramètres</string>
 </resources>

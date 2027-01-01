@@ -1,18 +1,28 @@
 package com.mobulum.evchargers.ui
 
+import android.Manifest
+import android.content.Context
+import android.content.pm.PackageManager
 import android.graphics.Color
 import android.util.Log
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Directions
 import androidx.compose.material.icons.filled.MyLocation
@@ -35,7 +45,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -49,9 +58,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mobulum.evchargers.AppContainer
 import com.mobulum.evchargers.BuildConfig
 import com.mobulum.evchargers.R
@@ -61,7 +73,12 @@ import com.mobulum.evchargers.model.ChargerStation
 import com.mobulum.evchargers.model.ConnectorType
 import com.mobulum.evchargers.model.LiveAvailability
 import com.mobulum.evchargers.model.LivePointStatus
+import com.mobulum.evchargers.model.VehicleProfile
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 import org.maplibre.android.camera.CameraPosition
@@ -81,12 +98,28 @@ private const val SOURCE_STATIONS = "ev-stations-source"
 private const val LAYER_CLUSTERS = "ev-clusters"
 private const val LAYER_CLUSTER_COUNT = "ev-cluster-count"
 private const val LAYER_POINTS = "ev-points"
+private const val SEARCH_DEBOUNCE_MS = 250L
+
+private val MAP_POWER_FILTERS = listOf(22.0, 50.0, 150.0)
+private val MAP_CONNECTOR_FILTERS = listOf(
+    ConnectorType.CCS2,
+    ConnectorType.TYPE2,
+    ConnectorType.CHADEMO,
+)
+
+private fun checkLocationPermission(context: Context): Boolean =
+    ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) ==
+        PackageManager.PERMISSION_GRANTED ||
+        ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) ==
+        PackageManager.PERMISSION_GRANTED
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MapScreen(
     container: AppContainer,
     hasLocationPermission: Boolean,
+    onRequestLocationPermission: () -> Unit = {},
+    contentPadding: PaddingValues = PaddingValues(0.dp),
     onOpenPacks: () -> Unit,
     onNavigateToStation: (ChargerStation) -> Unit,
 ) {
@@ -94,11 +127,22 @@ fun MapScreen(
     val lifecycleOwner = LocalLifecycleOwner.current
     val scope = rememberCoroutineScope()
 
-    val installedPacks by container.packManager.installedPacks.collectAsState()
-    val profile by container.preferences.vehicleProfileFlow.collectAsState(
-        initial = com.mobulum.evchargers.model.VehicleProfile(),
+    val installedPacks by container.packManager.installedPacks.collectAsStateWithLifecycle()
+    val profile by container.preferences.vehicleProfileFlow.collectAsStateWithLifecycle(
+        initialValue = VehicleProfile(),
     )
-    val favorites by container.preferences.favoritesFlow.collectAsState(initial = emptySet())
+    val favorites by container.preferences.favoritesFlow.collectAsStateWithLifecycle(
+        initialValue = emptySet(),
+    )
+
+    var localHasPermission by remember { mutableStateOf(hasLocationPermission || checkLocationPermission(context)) }
+    LaunchedEffect(hasLocationPermission) {
+        localHasPermission = hasLocationPermission || checkLocationPermission(context)
+    }
+    LifecycleResumeEffect(Unit) {
+        localHasPermission = checkLocationPermission(context)
+        onPauseOrDispose {}
+    }
 
     var activeConnectorMask by remember(profile.connectorMask) { mutableIntStateOf(profile.connectorMask) }
     var activeMinPower by remember(profile.minPowerKw) { mutableDoubleStateOf(profile.minPowerKw) }
@@ -116,33 +160,96 @@ fun MapScreen(
             onCreate(null)
         }
     }
+    val lifecycleState = remember {
+        object {
+            var isStarted = false
+            var isResumed = false
+            var isDestroyed = false
+        }
+    }
+    val reloadHolder = remember {
+        object {
+            var job: Job? = null
+        }
+    }
 
     DisposableEffect(lifecycleOwner, mapView) {
         val observer = LifecycleEventObserver { _, event ->
+            if (lifecycleState.isDestroyed) return@LifecycleEventObserver
             when (event) {
-                Lifecycle.Event.ON_START -> mapView.onStart()
-                Lifecycle.Event.ON_RESUME -> mapView.onResume()
-                Lifecycle.Event.ON_PAUSE -> mapView.onPause()
-                Lifecycle.Event.ON_STOP -> mapView.onStop()
-                Lifecycle.Event.ON_DESTROY -> mapView.onDestroy()
+                Lifecycle.Event.ON_START -> {
+                    mapView.onStart()
+                    lifecycleState.isStarted = true
+                }
+                Lifecycle.Event.ON_RESUME -> {
+                    mapView.onResume()
+                    lifecycleState.isResumed = true
+                }
+                Lifecycle.Event.ON_PAUSE -> {
+                    if (lifecycleState.isResumed) {
+                        mapView.onPause()
+                        lifecycleState.isResumed = false
+                    }
+                }
+                Lifecycle.Event.ON_STOP -> {
+                    if (lifecycleState.isStarted) {
+                        mapView.onStop()
+                        lifecycleState.isStarted = false
+                    }
+                }
+                Lifecycle.Event.ON_DESTROY -> {
+                    if (lifecycleState.isResumed) {
+                        mapView.onPause()
+                        lifecycleState.isResumed = false
+                    }
+                    if (lifecycleState.isStarted) {
+                        mapView.onStop()
+                        lifecycleState.isStarted = false
+                    }
+                    if (!lifecycleState.isDestroyed) {
+                        lifecycleState.isDestroyed = true
+                        mapView.onDestroy()
+                    }
+                }
                 else -> Unit
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose {
+            reloadHolder.job?.cancel()
             lifecycleOwner.lifecycle.removeObserver(observer)
-            mapView.onStop()
-            mapView.onDestroy()
+            if (!lifecycleState.isDestroyed) {
+                if (lifecycleState.isResumed) {
+                    mapView.onPause()
+                    lifecycleState.isResumed = false
+                }
+                if (lifecycleState.isStarted) {
+                    mapView.onStop()
+                    lifecycleState.isStarted = false
+                }
+                lifecycleState.isDestroyed = true
+                mapView.onDestroy()
+            }
         }
     }
 
-    fun reloadStationsForCamera(map: MapLibreMap) {
-        scope.launch {
-            val loaded = if (searchQuery.trim().length >= 2) {
+    fun reloadStationsForCamera(map: MapLibreMap, debounceMs: Long = 0L) {
+        reloadHolder.job?.cancel()
+        val querySnapshot = searchQuery.trim()
+        val maskSnapshot = activeConnectorMask
+        val minPowerSnapshot = activeMinPower
+
+        reloadHolder.job = scope.launch {
+            if (debounceMs > 0L) {
+                delay(debounceMs)
+            }
+            if (lifecycleState.isDestroyed) return@launch
+
+            val loaded = if (querySnapshot.length >= 2) {
                 container.stationRepository.search(
-                    query = searchQuery.trim(),
-                    connectorMask = activeConnectorMask,
-                    minPowerKw = activeMinPower,
+                    query = querySnapshot,
+                    connectorMask = maskSnapshot,
+                    minPowerKw = minPowerSnapshot,
                     limit = 200,
                 ).map { it.station }
             } else {
@@ -155,30 +262,37 @@ fun MapScreen(
                 )
                 container.stationRepository.findInBounds(
                     box = box,
-                    connectorMask = activeConnectorMask,
-                    minPowerKw = activeMinPower,
+                    connectorMask = maskSnapshot,
+                    minPowerKw = minPowerSnapshot,
                     limit = 500,
                 )
             }
+
+            val geoJson = withContext(Dispatchers.Default) { buildGeoJson(loaded) }
+            if (lifecycleState.isDestroyed) return@launch
+
             visibleStations = loaded
             val currentStyle = map.style
             val loadedFlag = currentStyle?.isFullyLoaded == true
-            Log.d("EvMap", "Loaded ${loaded.size} stations (styleLoaded=$loadedFlag, mask=$activeConnectorMask, minKw=$activeMinPower)")
+            if (BuildConfig.DEBUG) {
+                Log.d(
+                    "EvMap",
+                    "Loaded ${loaded.size} stations (styleLoaded=$loadedFlag, mask=$maskSnapshot, minKw=$minPowerSnapshot)",
+                )
+            }
             if (loadedFlag) {
-                currentStyle?.getSourceAs<GeoJsonSource>(SOURCE_STATIONS)?.setGeoJson(buildGeoJson(loaded))
+                currentStyle?.getSourceAs<GeoJsonSource>(SOURCE_STATIONS)?.setGeoJson(geoJson)
             }
         }
     }
 
-    LaunchedEffect(visibleStations, styleReady) {
-        val style = mapRef?.style ?: return@LaunchedEffect
-        if (!styleReady) return@LaunchedEffect
-        val source = style.getSourceAs<GeoJsonSource>(SOURCE_STATIONS) ?: return@LaunchedEffect
-        source.setGeoJson(buildGeoJson(visibleStations))
-    }
-
     LaunchedEffect(activeConnectorMask, activeMinPower, installedPacks, searchQuery) {
-        mapRef?.let { reloadStationsForCamera(it) }
+        val map = mapRef ?: return@LaunchedEffect
+        if (!styleReady) return@LaunchedEffect
+        reloadStationsForCamera(
+            map = map,
+            debounceMs = if (searchQuery.isNotEmpty()) SEARCH_DEBOUNCE_MS else 0L,
+        )
     }
 
     LaunchedEffect(selectedStation) {
@@ -198,19 +312,27 @@ fun MapScreen(
             modifier = Modifier.fillMaxSize(),
             factory = {
                 mapView.getMapAsync { map ->
+                    if (lifecycleState.isDestroyed) return@getMapAsync
                     mapRef = map
-                    val initialPos = container.locationProvider.getLastKnownLocation()
-                    val center = if (initialPos != null) {
-                        LatLng(initialPos.lat, initialPos.lng)
-                    } else {
-                        LatLng(52.2297, 21.0122)
-                    }
                     map.cameraPosition = CameraPosition.Builder()
-                        .target(center)
-                        .zoom(if (initialPos != null) 11.5 else 6.0)
+                        .target(LatLng(52.2297, 21.0122))
+                        .zoom(6.0)
                         .build()
 
+                    scope.launch {
+                        val initialPos = withContext(Dispatchers.IO) {
+                            container.locationProvider.getLastKnownLocation()
+                        }
+                        if (initialPos != null && !lifecycleState.isDestroyed) {
+                            map.cameraPosition = CameraPosition.Builder()
+                                .target(LatLng(initialPos.lat, initialPos.lng))
+                                .zoom(11.5)
+                                .build()
+                        }
+                    }
+
                     map.setStyle(Style.Builder().fromUri(BuildConfig.DEFAULT_MAP_STYLE_URL)) { style ->
+                        if (lifecycleState.isDestroyed) return@setStyle
                         val options = GeoJsonOptions()
                             .withCluster(true)
                             .withClusterMaxZoom(12)
@@ -288,6 +410,7 @@ fun MapScreen(
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
+                .statusBarsPadding()
                 .padding(12.dp),
             shape = MaterialTheme.shapes.large,
             color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
@@ -309,26 +432,28 @@ fun MapScreen(
                     leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                 )
 
-                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    item {
-                        FilterChip(
-                            selected = activeMinPower == 0.0 && activeConnectorMask == ConnectorType.ALL_MASK,
-                            onClick = {
-                                activeMinPower = 0.0
-                                activeConnectorMask = ConnectorType.ALL_MASK
-                            },
-                            label = { Text(stringResource(R.string.car_preset_all)) },
-                        )
-                    }
-                    items(listOf(22.0, 50.0, 150.0)) { kw ->
+                Row(
+                    modifier = Modifier.horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    FilterChip(
+                        selected = activeMinPower == 0.0 && activeConnectorMask == ConnectorType.ALL_MASK,
+                        onClick = {
+                            activeMinPower = 0.0
+                            activeConnectorMask = ConnectorType.ALL_MASK
+                        },
+                        label = { Text(stringResource(R.string.car_preset_all)) },
+                    )
+                    MAP_POWER_FILTERS.forEach { kw ->
                         FilterChip(
                             selected = activeMinPower == kw,
                             onClick = { activeMinPower = if (activeMinPower == kw) 0.0 else kw },
                             label = { Text("≥${kw.toInt()} kW") },
                         )
                     }
-                    items(listOf(ConnectorType.CCS2, ConnectorType.TYPE2, ConnectorType.CHADEMO)) { conn ->
-                        val isSelected = (activeConnectorMask and conn.bit) != 0 && activeConnectorMask != ConnectorType.ALL_MASK
+                    MAP_CONNECTOR_FILTERS.forEach { conn ->
+                        val isSelected =
+                            (activeConnectorMask and conn.bit) != 0 && activeConnectorMask != ConnectorType.ALL_MASK
                         FilterChip(
                             selected = isSelected,
                             onClick = {
@@ -368,19 +493,27 @@ fun MapScreen(
 
         FloatingActionButton(
             onClick = {
-                if (hasLocationPermission) {
+                val granted = checkLocationPermission(context)
+                localHasPermission = granted
+                if (granted) {
                     scope.launch {
                         val loc = container.locationProvider.getCurrentLocation(3_000L)
-                        if (loc != null) {
+                        if (loc != null && !lifecycleState.isDestroyed) {
                             mapRef?.animateCamera(
                                 CameraUpdateFactory.newLatLngZoom(LatLng(loc.lat, loc.lng), 12.5),
                             )
                         }
                     }
+                } else {
+                    onRequestLocationPermission()
                 }
             },
             modifier = Modifier
                 .align(Alignment.BottomEnd)
+                .padding(bottom = contentPadding.calculateBottomPadding())
+                .consumeWindowInsets(contentPadding)
+                .navigationBarsPadding()
+                .imePadding()
                 .padding(16.dp),
         ) {
             Icon(Icons.Default.MyLocation, contentDescription = stringResource(R.string.action_my_location))
@@ -396,6 +529,7 @@ fun MapScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
                     .padding(horizontal = 20.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
@@ -467,7 +601,7 @@ fun MapScreen(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Icon(Icons.Default.Directions, contentDescription = null)
-                    Spacer(modifier = Modifier.padding(4.dp))
+                    Spacer(modifier = Modifier.width(4.dp))
                     Text(stringResource(R.string.action_navigate))
                 }
                 Spacer(modifier = Modifier.height(24.dp))

@@ -14,10 +14,10 @@ android {
         applicationId = "com.mobulum.evchargers"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 4
+        versionName = "1.0.2"
 
-        buildConfigField("String", "APP_VERSION", "\"1.0.0\"")
+        buildConfigField("String", "APP_VERSION", "\"1.0.2\"")
         buildConfigField("String", "DEFAULT_MANIFEST_URL", "\"https://chargers.mobulum.com/mobile/manifest.json\"")
         buildConfigField("String", "DEFAULT_LIVE_STATUS_URL", "\"https://api.chargers.mobulum.com\"")
         buildConfigField("String", "DEFAULT_MAP_STYLE_URL", "\"https://tiles.openfreemap.org/styles/liberty\"")
@@ -72,10 +72,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_21
     }
 
-    kotlinOptions {
-        jvmTarget = "21"
-    }
-
     buildFeatures {
         compose = true
         buildConfig = true
@@ -90,6 +86,12 @@ android {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
     }
 }
 

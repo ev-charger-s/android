@@ -16,6 +16,8 @@ import com.mobulum.evchargers.model.ConnectorType
 import com.mobulum.evchargers.model.GeoMath
 import com.mobulum.evchargers.model.GeoPoint
 import com.mobulum.evchargers.model.StationWithDistance
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 class SearchChargersScreen(
@@ -29,8 +31,10 @@ class SearchChargersScreen(
     private var results: List<StationWithDistance> = emptyList()
     private var isSearching: Boolean = false
     private var lastQuery: String = ""
+    private var searchJob: Job? = null
 
-    private fun runSearch(query: String) {
+    private fun runSearch(query: String, debounceMs: Long = SEARCH_DEBOUNCE_MS) {
+        searchJob?.cancel()
         lastQuery = query
         if (query.trim().length < 2) {
             results = emptyList()
@@ -40,7 +44,10 @@ class SearchChargersScreen(
         }
         isSearching = true
         invalidate()
-        lifecycleScope.launch {
+        searchJob = lifecycleScope.launch {
+            if (debounceMs > 0L) {
+                delay(debounceMs)
+            }
             results = stationRepository.search(
                 query = query,
                 connectorMask = ConnectorType.ALL_MASK,
@@ -95,11 +102,11 @@ class SearchChargersScreen(
         return SearchTemplate.Builder(
             object : SearchTemplate.SearchCallback {
                 override fun onSearchTextChanged(searchText: String) {
-                    runSearch(searchText)
+                    runSearch(searchText, debounceMs = SEARCH_DEBOUNCE_MS)
                 }
 
                 override fun onSearchSubmitted(searchText: String) {
-                    runSearch(searchText)
+                    runSearch(searchText, debounceMs = 0L)
                 }
             },
         )
@@ -109,5 +116,9 @@ class SearchChargersScreen(
             .setLoading(isSearching)
             .setItemList(listBuilder.build())
             .build()
+    }
+
+    companion object {
+        private const val SEARCH_DEBOUNCE_MS = 250L
     }
 }

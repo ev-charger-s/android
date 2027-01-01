@@ -39,6 +39,10 @@
     <string name="car_search_hint">City, street or operator</string>
     <string name="car_permission_message">Location permission is required to find nearby EV chargers.</string>
     <string name="car_grant_permission">Allow</string>
+    <string name="location_permission_title">Location permission</string>
+    <string name="location_permission_denied_title">Location permission disabled</string>
+    <string name="location_permission_denied_message">Location access is disabled. Open app settings to allow access so the map can center on your location.</string>
+    <string name="action_open_settings">Open settings</string>
     <string name="android_auto_title">Android Auto</string>
     <string name="android_auto_desc">Your vehicle profile automatically filters the 6 nearest chargers in Android Auto with one-tap navigation to Google Maps or Waze.</string>
     <string name="attribution_title">Data Sources &amp; Attribution</string>

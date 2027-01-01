@@ -21,6 +21,7 @@ class UserPreferencesRepository(private val context: Context) {
         val MIN_POWER_KW = doublePreferencesKey("min_power_kw")
         val DC_ONLY = booleanPreferencesKey("dc_only")
         val FAVORITES = stringSetPreferencesKey("favorites")
+        val LOCATION_PERMISSION_REQUESTED = booleanPreferencesKey("location_permission_requested")
     }
 
     val vehicleProfileFlow: Flow<VehicleProfile> = context.evPrefsDataStore.data.map { prefs ->
@@ -33,6 +34,16 @@ class UserPreferencesRepository(private val context: Context) {
 
     val favoritesFlow: Flow<Set<String>> = context.evPrefsDataStore.data.map { prefs ->
         prefs[Keys.FAVORITES] ?: emptySet()
+    }
+
+    val locationPermissionRequestedFlow: Flow<Boolean> = context.evPrefsDataStore.data.map { prefs ->
+        prefs[Keys.LOCATION_PERMISSION_REQUESTED] ?: false
+    }
+
+    suspend fun markLocationPermissionRequested() {
+        context.evPrefsDataStore.edit { prefs ->
+            prefs[Keys.LOCATION_PERMISSION_REQUESTED] = true
+        }
     }
 
     suspend fun updateVehicleProfile(profile: VehicleProfile) {

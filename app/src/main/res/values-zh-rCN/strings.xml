@@ -43,4 +43,8 @@
     <string name="android_auto_desc">车辆配置会在 Android Auto 中自动筛选最近的 6 个充电站，并支持一键导航。</string>
     <string name="attribution_title">数据来源</string>
     <string name="attribution_body">EIPA (PL), BNetzA (DE), IRVE (FR), NDW (NL), BEEV (BE), OpenChargeMap (CC BY 4.0) 与 OpenFreeMap / OpenStreetMap。</string>
+    <string name="location_permission_title">位置权限</string>
+    <string name="location_permission_denied_title">位置权限已禁用</string>
+    <string name="location_permission_denied_message">位置访问已禁用。请打开应用设置以允许访问，以便地图定位到您的当前位置。</string>
+    <string name="action_open_settings">打开设置</string>
 </resources>

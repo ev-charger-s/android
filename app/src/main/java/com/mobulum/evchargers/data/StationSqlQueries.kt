@@ -58,6 +58,15 @@ object StationSqlQueries {
         LIMIT 1
         """.trimIndent()
 
+    fun byIdsQuery(count: Int): String {
+        val placeholders = List(count) { "?" }.joinToString(",")
+        return """
+            SELECT $STATION_COLUMNS
+            FROM stations s
+            WHERE s.id IN ($placeholders)
+        """.trimIndent()
+    }
+
     fun boundsArgs(
         box: BoundingBox,
         connectorMask: Int,

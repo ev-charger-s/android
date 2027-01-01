@@ -12,42 +12,73 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.locks.ReentrantReadWriteLock
 
 open class StationRepository(
     private val packManager: PackManager?,
 ) {
     private val openDbs = ConcurrentHashMap<String, SQLiteDatabase>()
+    private val dbLocks = ConcurrentHashMap<String, ReentrantReadWriteLock>()
     private val rtreeUnavailable = ConcurrentHashMap<String, Boolean>()
+
+    private fun lockFor(code: String): ReentrantReadWriteLock =
+        dbLocks.computeIfAbsent(code) { ReentrantReadWriteLock() }
 
     fun invalidateDatabase(code: String) {
         val cc = code.lowercase()
-        rtreeUnavailable.remove(cc)
-        val removed = openDbs.remove(cc)
+        val lock = lockFor(cc)
+        lock.writeLock().lock()
         try {
-            removed?.close()
-        } catch (_: Exception) {
-            Unit
+            rtreeUnavailable.remove(cc)
+            val removed = openDbs.remove(cc)
+            try {
+                removed?.close()
+            } catch (_: Exception) {
+                Unit
+            }
+        } finally {
+            lock.writeLock().unlock()
         }
     }
 
-    private fun getOrOpen(code: String, file: File): SQLiteDatabase? {
-        val existing = openDbs[code]
-        if (existing != null && existing.isOpen) return existing
-        return try {
-            val db = SQLiteDatabase.openDatabase(
-                file.absolutePath,
-                null,
-                SQLiteDatabase.OPEN_READONLY or SQLiteDatabase.NO_LOCALIZED_COLLATORS,
-            )
-            openDbs[code] = db
-            db
-        } catch (_: Exception) {
-            null
+    private inline fun <T> withDatabase(code: String, file: File, block: (SQLiteDatabase) -> T): T? {
+        val lock = lockFor(code)
+        lock.readLock().lock()
+        var db = openDbs[code]
+        if (db == null || !db.isOpen) {
+            lock.readLock().unlock()
+            lock.writeLock().lock()
+            try {
+                db = openDbs[code]
+                if (db == null || !db.isOpen) {
+                    db = try {
+                        SQLiteDatabase.openDatabase(
+                            file.absolutePath,
+                            null,
+                            SQLiteDatabase.OPEN_READONLY or SQLiteDatabase.NO_LOCALIZED_COLLATORS,
+                        )
+                    } catch (_: Exception) {
+                        null
+                    }
+                    if (db != null) {
+                        openDbs[code] = db
+                    }
+                }
+                lock.readLock().lock()
+            } finally {
+                lock.writeLock().unlock()
+            }
+        }
+        try {
+            val activeDb = db ?: return null
+            return if (activeDb.isOpen) block(activeDb) else null
+        } finally {
+            lock.readLock().unlock()
         }
     }
 
     open fun hasAnyInstalledPack(): Boolean =
-        packManager?.listInstalledFiles()?.isNotEmpty() ?: false
+        packManager?.hasAnyInstalledPack() ?: false
 
     open suspend fun findNearby(
         lat: Double,
@@ -56,6 +87,7 @@ open class StationRepository(
         minPowerKw: Double = 0.0,
         limit: Int = 6,
     ): List<StationWithDistance> = withContext(Dispatchers.IO) {
+        packManager?.ensureLoaded()
         val files = packManager?.listInstalledFiles().orEmpty()
         if (files.isEmpty()) return@withContext emptyList()
         val effectiveMask = if (connectorMask == 0) ConnectorType.ALL_MASK else connectorMask
@@ -87,6 +119,7 @@ open class StationRepository(
         minPowerKw: Double = 0.0,
         limit: Int = 400,
     ): List<ChargerStation> = withContext(Dispatchers.IO) {
+        packManager?.ensureLoaded()
         val files = packManager?.listInstalledFiles().orEmpty()
         if (files.isEmpty()) return@withContext emptyList()
         val effectiveMask = if (connectorMask == 0) ConnectorType.ALL_MASK else connectorMask
@@ -101,6 +134,7 @@ open class StationRepository(
         anchorLat: Double? = null,
         anchorLng: Double? = null,
     ): List<StationWithDistance> = withContext(Dispatchers.IO) {
+        packManager?.ensureLoaded()
         val files = packManager?.listInstalledFiles().orEmpty()
         val trimmed = query.trim().lowercase()
         if (files.isEmpty() || trimmed.isEmpty()) return@withContext emptyList()
@@ -110,15 +144,16 @@ open class StationRepository(
 
         val results = mutableListOf<ChargerStation>()
         for ((code, file) in files) {
-            val db = getOrOpen(code, file) ?: continue
-            try {
-                db.rawQuery(StationSqlQueries.searchQuery(), args).use { cursor ->
-                    while (cursor.moveToNext()) {
-                        results.add(readStation(cursor))
+            withDatabase(code, file) { db ->
+                try {
+                    db.rawQuery(StationSqlQueries.searchQuery(), args).use { cursor ->
+                        while (cursor.moveToNext()) {
+                            results.add(readStation(cursor))
+                        }
                     }
+                } catch (_: SQLiteException) {
+                    Unit
                 }
-            } catch (_: SQLiteException) {
-                continue
             }
         }
 
@@ -139,16 +174,18 @@ open class StationRepository(
     }
 
     open suspend fun getById(source: String, id: Long): ChargerStation? = withContext(Dispatchers.IO) {
+        packManager?.ensureLoaded()
         val files = packManager?.listInstalledFiles().orEmpty()
         val code = source.lowercase()
         val file = files[code] ?: return@withContext null
-        val db = getOrOpen(code, file) ?: return@withContext null
-        try {
-            db.rawQuery(StationSqlQueries.byIdQuery(), arrayOf(id.toString())).use { cursor ->
-                if (cursor.moveToFirst()) readStation(cursor) else null
+        withDatabase(code, file) { db ->
+            try {
+                db.rawQuery(StationSqlQueries.byIdQuery(), arrayOf(id.toString())).use { cursor ->
+                    if (cursor.moveToFirst()) readStation(cursor) else null
+                }
+            } catch (_: SQLiteException) {
+                null
             }
-        } catch (_: SQLiteException) {
-            null
         }
     }
 
@@ -157,18 +194,47 @@ open class StationRepository(
         anchorLat: Double? = null,
         anchorLng: Double? = null,
     ): List<StationWithDistance> = withContext(Dispatchers.IO) {
-        val result = mutableListOf<StationWithDistance>()
+        packManager?.ensureLoaded()
+        val files = packManager?.listInstalledFiles().orEmpty()
+        if (files.isEmpty() || favoriteKeys.isEmpty()) return@withContext emptyList()
+
+        val idsByCountry = mutableMapOf<String, LinkedHashSet<Long>>()
         for (key in favoriteKeys) {
             val parts = key.split(':')
             if (parts.size != 2) continue
+            val code = parts[0].lowercase()
             val id = parts[1].toLongOrNull() ?: continue
-            val station = getById(parts[0], id) ?: continue
-            val dist = if (anchorLat != null && anchorLng != null) {
-                GeoMath.haversineMeters(anchorLat, anchorLng, station.lat, station.lng)
-            } else {
-                0.0
+            idsByCountry.getOrPut(code) { LinkedHashSet() }.add(id)
+        }
+
+        val result = mutableListOf<StationWithDistance>()
+        for ((code, ids) in idsByCountry) {
+            val file = files[code] ?: continue
+            for (chunk in ids.chunked(FAVORITES_BATCH_SIZE)) {
+                val args = chunk.map { it.toString() }.toTypedArray()
+                val stations = withDatabase(code, file) { db ->
+                    val found = mutableListOf<ChargerStation>()
+                    try {
+                        db.rawQuery(StationSqlQueries.byIdsQuery(chunk.size), args).use { cursor ->
+                            while (cursor.moveToNext()) {
+                                found.add(readStation(cursor))
+                            }
+                        }
+                    } catch (_: SQLiteException) {
+                        Unit
+                    }
+                    found
+                }.orEmpty()
+
+                for (station in stations) {
+                    val dist = if (anchorLat != null && anchorLng != null) {
+                        GeoMath.haversineMeters(anchorLat, anchorLng, station.lat, station.lng)
+                    } else {
+                        0.0
+                    }
+                    result.add(StationWithDistance(station, dist))
+                }
             }
-            result.add(StationWithDistance(station, dist))
         }
         result.sortedBy { it.distanceMeters }
     }
@@ -183,8 +249,9 @@ open class StationRepository(
         val args = StationSqlQueries.boundsArgs(box, connectorMask, minPowerKw, perPackLimit)
         val out = mutableListOf<ChargerStation>()
         for ((code, file) in files) {
-            val db = getOrOpen(code, file) ?: continue
-            val rows = querySingleDbBounds(code, db, args)
+            val rows = withDatabase(code, file) { db ->
+                querySingleDbBounds(code, db, args)
+            }.orEmpty()
             out.addAll(rows)
         }
         return out
@@ -236,5 +303,9 @@ open class StationRepository(
             pointsCount = c.getInt(15),
             points = StationSqlQueries.parsePointsJson(pointsJson),
         )
+    }
+
+    companion object {
+        private const val FAVORITES_BATCH_SIZE = 500
     }
 }

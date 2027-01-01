@@ -43,4 +43,8 @@
     <string name="android_auto_desc">車両プロフィールに応じて最寄りの6件を自動表示し、ワンタップでナビを開始できます。</string>
     <string name="attribution_title">データソース</string>
     <string name="attribution_body">EIPA (PL), BNetzA (DE), IRVE (FR), NDW (NL), BEEV (BE), OpenChargeMap (CC BY 4.0) &amp; OpenFreeMap / OpenStreetMap.</string>
+    <string name="location_permission_title">位置情報の権限</string>
+    <string name="location_permission_denied_title">位置情報が無効です</string>
+    <string name="location_permission_denied_message">位置情報へのアクセスが無効になっています。現在地に地図を合わせるには、アプリの設定を開いてアクセスを許可してください。</string>
+    <string name="action_open_settings">設定を開く</string>
 </resources>
